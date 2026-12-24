@@ -1,12 +1,13 @@
-# AJITECH Personal Portfolio
+# AJITECH — Personal Portfolio
 
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
+![Lucide Icons](https://img.shields.io/badge/Lucide_Icons-F56565?style=flat&logo=lucide&logoColor=white)
 
 A modern, responsive personal portfolio website built with **Next.js** and **Tailwind CSS** to showcase my profile, projects, blog, and contact information.
 
-> *"I specialize in crafting scalable software solutions. Let’s collaborate to turn your ideas into high-impact, reliable digital products."*
+> "Let’s collaborate to turn your ideas into high-impact, reliable digital products."*
 
 ---
 
@@ -41,7 +42,13 @@ A modern, responsive personal portfolio website built with **Next.js** and **Tai
 
 ## Getting Started
 
-1. **Clone the repository**
-   ```bash
-   git clone [https://github.com/USERNAME/REPO-NAME.git](https://github.com/USERNAME/REPO-NAME.git)
-   cd REPO-NAME
+```bash
+# 1. Clone repository
+git clone [https://github.com/Ignaazi/my-portofolio.git](https://github.com/Ignaazi/my-portofolio.git)
+cd my-portofolio
+
+# 2. Install dependencies
+npm install
+
+# 3. Run development server
+npm run dev
