@@ -1,9 +1,9 @@
-# AJITECH — Personal Portfolio
+# AJITECH - Personal Portfolio
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
-![Lucide Icons](https://img.shields.io/badge/Lucide_Icons-F56565?style=flat&logo=lucide&logoColor=white)
+
 
 A modern, responsive personal portfolio website built with **Next.js** and **Tailwind CSS** to showcase my profile, projects, blog, and contact information.
 
