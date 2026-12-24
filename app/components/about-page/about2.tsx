@@ -52,7 +52,7 @@ export default function About2Page({ isDarkMode }: About2PageProps) {
     <div className="w-full flex flex-col gap-6 py-6 animate-fade-in text-left">
       
       {/* ==================== 1. JUDUL UTAMA ==================== */}
-      <div className={`flex flex-col items-center justify-center border-t pt-4 ${navbarBorderColor}`}>
+      <div className="flex flex-col items-center justify-center">
         <h1 className={`text-3xl md:text-4xl font-black tracking-tight text-center ${textTitleColor}`}>
           Github Activity
         </h1>

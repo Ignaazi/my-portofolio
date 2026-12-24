@@ -47,24 +47,21 @@ export default function AboutPage({ isDarkMode }: AboutPageProps) {
   const niceAdminBorder = isDarkMode ? "border-slate-800/80" : "border-[#e0e9f7]";
   const niceAdminBgCard = isDarkMode ? "bg-[#111c30]/40" : "bg-white";
 
-  // State untuk expand teks di Education
-  const [expandEduText, setExpandEduText] = useState(false);
-
   // State terpisah untuk PT SIIX dan PT SAMINDO
   const [showMoreSiix, setShowMoreSiix] = useState(false);
   const [showMoreSamindo, setShowMoreSamindo] = useState(false);
 
   return (
-    <div className="w-full flex flex-col gap-6 py-6 animate-fade-in">
+    <div className="w-full flex flex-col gap-3 py-4 animate-fade-in font-bold">
       {/* ==================== 1. JUDUL UTAMA ==================== */}
-      <div className={`flex flex-col items-center justify-center border-b pb-4 ${niceAdminBorder}`}>
+      <div className="flex flex-col items-center justify-center">
         <h1 className={`text-3xl md:text-4xl font-black tracking-tight text-center ${textTitleColor}`}>
           About Me
         </h1>
       </div>
 
       {/* ==================== 2. NARASI UTAMA ==================== */}
-      <div className={`flex flex-col gap-4 text-sm md:text-base leading-relaxed font-medium text-left ${textBodyColor}`}>
+      <div className={`flex flex-col gap-3 text-sm md:text-base leading-relaxed font-bold text-left ${textBodyColor}`}>
         <p>
           Saya adalah seorang penyedia jasa layanan pembuatan aplikasi yang saat ini bekerja sebagai Process Engineer di PT SIIX EMS KARAWANG. Memiliki pengalaman kerja di industri manufaktur sejak 2022, perjalanan karir saya fokus pada pengembangan sistem digital, otomasi, dan integrasi proses produksi.
         </p>
@@ -76,39 +73,84 @@ export default function AboutPage({ isDarkMode }: AboutPageProps) {
         </p>
       </div>
 
-      {/* ==================== PEMBATAS & JUDUL SUB-SECTION (DITENGAH) ==================== */}
-      <div className={`flex flex-col items-center justify-center border-t pt-6 mt-4 ${niceAdminBorder}`}>
+      {/* ==================== JUDUL SUB-SECTION (DITENGAH) ==================== */}
+      <div className="flex flex-col items-center justify-center mt-2">
         <h2 className={`text-2xl md:text-3xl font-black tracking-tight text-center ${textTitleColor}`}>
           Education & Experience
         </h2>
       </div>
 
-      {/* ==================== 3. GRID KOTAK EDUCATION & EXPERIENCE ==================== */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full text-left items-start">
-        {/* ==================== KOTAK KIRI: EDUCATION ==================== */}
-        <div className={`p-5 rounded-2xl border flex flex-col justify-between min-h-[260px] ${niceAdminBgCard} ${niceAdminBorder}`}>
-          <div>
-            <div className="flex items-center gap-3 mb-5">
-              <Image
-                src="/assets/education.svg"
-                alt="Education Icon"
-                width={40}
-                height={40}
-                className="w-10 h-10 shrink-0 object-contain"
-                unoptimized
-              />
-              <h3 className={`text-base font-black tracking-tight ${textTitleColor}`}>
-                Education
-              </h3>
+      {/* ==================== 3. BARIS ATAS: EDUCATION (FULL WIDTH) ==================== */}
+      <div className={`p-5 rounded-2xl border flex flex-col justify-between w-full text-left ${niceAdminBgCard} ${niceAdminBorder}`}>
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <Image
+              src="/assets/education.svg"
+              alt="Education Icon"
+              width={40}
+              height={40}
+              className="w-10 h-10 shrink-0 object-contain"
+              unoptimized
+            />
+            <h3 className={`text-base font-black tracking-tight ${textTitleColor}`}>
+              Education
+            </h3>
+          </div>
+
+          <div className="flex items-start gap-3">
+            {/* LOGO PU */}
+            <div className="flex flex-col items-center shrink-0">
+              <div className={`w-12 h-12 rounded-xl border bg-white flex items-center justify-center overflow-hidden p-1 ${niceAdminBorder}`}>
+                <Image
+                  src="/assets/pu.png"
+                  alt="President University Logo"
+                  width={40}
+                  height={40}
+                  className="object-contain w-full h-full"
+                  unoptimized
+                />
+              </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              {/* LOGO PU */}
-              <div className="flex flex-col items-center shrink-0">
+            {/* DETAIL TEKS EDUCATION (TANPA SELENGKAPNYA) */}
+            <div className="flex flex-col flex-1">
+              <h4 className={`text-sm font-bold leading-snug ${isDarkMode ? "text-white" : "text-slate-800"}`}>
+                PRESIDENT UNIVERSITY
+              </h4>
+              <p className="text-xs text-orange-500 font-bold">
+                S1 Sistem Informasi ERP Concentration
+              </p>
+              <p className="text-[11px] text-slate-400 font-bold mb-1">
+                Ags 2022 - Jun 2026 · Nilai: 3,77
+              </p>
+
+              <p className={`text-[11px] md:text-xs font-bold leading-relaxed ${textBodyColor}`}>
+                Mendalami integrasi proses bisnis dan manajemen data perusahaan (Enterprise Resource Planning) yang menjadi landasan kuat untuk improvisasi sistem manufaktur. Fokus pada arsitektur sistem SAP, pemetaan alur suplai logistik, serta analisis basis data relasional tingkat lanjut untuk merancang aplikasi modern berskala industri canggih yang efisien dan terintegrasi penuh.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ==================== 4. BARIS BAWAH: EXPERIENCE (FULL WIDTH) ==================== */}
+      <div className={`p-5 rounded-2xl border flex flex-col justify-between w-full text-left ${niceAdminBgCard} ${niceAdminBorder}`}>
+        <div>
+          <div className="flex items-center gap-3 mb-4">
+            <ExperienceRobotIcon />
+            <h3 className={`text-base font-black tracking-tight ${textTitleColor}`}>
+              Experience
+            </h3>
+          </div>
+
+          <div className="flex flex-col gap-4 w-full">
+            {/* ---------- ITEM 1: PT SIIX ---------- */}
+            <div className="flex items-start gap-3 w-full">
+              {/* KOLOM LOGO */}
+              <div className="flex flex-col items-center shrink-0 pt-[2px]">
                 <div className={`w-12 h-12 rounded-xl border bg-white flex items-center justify-center overflow-hidden p-1 ${niceAdminBorder}`}>
                   <Image
-                    src="/assets/pu.png"
-                    alt="President University Logo"
+                    src="/assets/siix.png"
+                    alt="PT SIIX Logo"
                     width={40}
                     height={40}
                     className="object-contain w-full h-full"
@@ -117,216 +159,142 @@ export default function AboutPage({ isDarkMode }: AboutPageProps) {
                 </div>
               </div>
 
-              {/* DETAIL TEKS EDUCATION */}
+              {/* KONTEN PT SIIX */}
               <div className="flex flex-col flex-1">
                 <h4 className={`text-sm font-bold leading-snug ${isDarkMode ? "text-white" : "text-slate-800"}`}>
-                  Universitas President (President University)
+                  PT SIIX EMS KARAWANG
                 </h4>
-                <p className="text-xs text-orange-500 font-bold">
-                  S1 Sistem Informasi — ERP Concentration
-                </p>
-                <p className="text-[11px] text-slate-400 font-semibold mb-1">
-                  Ags 2022 - Jun 2026 · Nilai: 3,77
+                <p className="text-xs text-orange-500 font-bold">Process Engineer</p>
+                <p className="text-[11px] text-slate-400 font-bold mb-1">
+                   Sep 2024 - Sekarang · Karawang
                 </p>
 
-                <div className={`text-[11px] md:text-xs font-medium leading-relaxed ${textBodyColor}`}>
-                  <span className={expandEduText ? "" : "line-clamp-4 inline"}>
-                    Mendalami integrasi proses bisnis dan manajemen data perusahaan (Enterprise Resource Planning) yang menjadi landasan kuat untuk improvisasi sistem manufaktur. Fokus pada arsitektur sistem SAP, pemetaan alur suplai logistik, serta analisis basis data relasional tingkat lanjut untuk merancang aplikasi modern berskala industri canggih yang efisien dan terintegrasi penuh.
-
-                    {!expandEduText ? (
-                      <button
-                        type="button"
-                        onClick={() => setExpandEduText(true)}
-                        className="font-bold ml-1 text-slate-500 dark:text-slate-400 hover:underline inline text-[11px]"
-                      >
-                        ...Selengkapnya
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => setExpandEduText(false)}
-                        className="font-bold ml-1 text-slate-400 dark:text-slate-500 hover:underline inline text-[11px]"
-                      >
-                        ...Sembunyikan
-                      </button>
+                <div className={`text-[11px] md:text-xs font-bold leading-relaxed ${textBodyColor}`}>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li className={showMoreSiix ? "" : "line-clamp-3"}>
+                      Membuat system inventory management sparepart nozzle untuk mesin mounter berbasis website app menggunakan LARAVEL, XAMPP, MYSQL SERVER terintegrasi dengan scanner berbasis mobile app menggunakan FLUTTER untuk memudahkan monitoring stock sparepart dengan konsep MRP ketika stock akan habis otomatis membuat purchase order terintegrasi dengan system SAP.
+                    </li>
+                    {showMoreSiix && (
+                      <>
+                        <li>
+                          Membuat system checksheet berbasis website app LARAVEL, XAMPP, MYSQL SERVER untuk mereduce penggunaan kertas dan mempermudah team NPI dalam pengambilan data serta menyimpan hasil history pre production sampai produksi masal.
+                        </li>
+                        <li>
+                          Membuat system verification laser berbasis website app LARAVEL, XAMPP, MYSQL SERVER terhubung dengan ESP-32, untuk proses verifikasi hasil barcode agar content sudah sesuai dengan engineering drawing.
+                        </li>
+                        <li>
+                          Membuat system untuk memonitoring penggunaan solder paste berbasis web application LARAVEL dan MYSQL SERVER untuk mengkontrol penggunaan solder pasta pada tiap line di area produksi, mencegah penggunaan solder paste expired, memudahkan penanganan sisa solder paste, dan mengkontrol stock solder paste.
+                        </li>
+                        <li>
+                          Membuat system verification material pada proses pre production untuk mereduce penggunaan kertas, berbasis website app LARAVEL, XAMPP, MYSQL terintegrasi dengan mobile app FLUTTER untuk proses scan material pada label SAP guna mencegah kesalahan klasifikasi dan penggunaan material pada product.
+                        </li>
+                        <li>
+                          Membuat system untuk mengkontrol pengeringan cairan coating berbasis website menggunakan LARAVEL dan XAMPP MYSQL untuk memonitoring waktu pengeringan hasil cairan coating pada product.
+                        </li>
+                      </>
                     )}
-                  </span>
+                  </ul>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreSiix(!showMoreSiix)}
+                    className="font-bold mt-1 text-slate-500 dark:text-slate-400 hover:underline inline-block text-[11px]"
+                  >
+                    {showMoreSiix ? "...Sembunyikan" : "...Selengkapnya"}
+                  </button>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* ==================== KOTAK KANAN: EXPERIENCE ==================== */}
-        <div className={`p-5 rounded-2xl border flex flex-col justify-between min-h-[260px] ${niceAdminBgCard} ${niceAdminBorder}`}>
-          <div>
-            <div className="flex items-center gap-3 mb-5">
-              <ExperienceRobotIcon />
-              <h3 className={`text-base font-black tracking-tight ${textTitleColor}`}>
-                Experience
-              </h3>
-            </div>
-
-            <div className="flex flex-col gap-0 w-full">
-              {/* ---------- ITEM 1: PT SIIX ---------- */}
-              <div className="flex items-stretch gap-3 w-full">
-                {/* KOLOM LOGO & GARIS */}
-                <div className="flex flex-col items-center shrink-0 pt-[2px]">
-                  <div className={`w-12 h-12 rounded-xl border bg-white flex items-center justify-center overflow-hidden p-1 z-10 ${niceAdminBorder}`}>
-                    <Image
-                      src="/assets/siix.png"
-                      alt="PT SIIX Logo"
-                      width={40}
-                      height={40}
-                      className="object-contain w-full h-full"
-                      unoptimized
-                    />
-                  </div>
-                  {/* Garis Penghubung menuju Samindo */}
-                  <div className="flex-1 flex flex-col items-center justify-between w-full my-1 pointer-events-none">
-                    <div className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
-                    <div className="flex-1 w-[2px] min-h-[24px] bg-slate-300 dark:bg-slate-600" />
-                    <div className="w-2 h-2 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
-                  </div>
-                </div>
-
-                {/* KONTEN PT SIIX */}
-                <div className="flex flex-col flex-1 pb-5">
-                  <h4 className={`text-sm font-bold leading-snug ${isDarkMode ? "text-white" : "text-slate-800"}`}>
-                    PT SIIX EMS KARAWANG
-                  </h4>
-                  <p className="text-xs text-orange-500 font-bold">Process Engineer</p>
-                  <p className="text-[11px] text-slate-400 font-semibold mb-1.5">
-                    Nov 2023 - Sekarang · Sep 2024 - Sekarang · Karawang
-                  </p>
-
-                  <div className={`text-[11px] md:text-xs font-medium leading-relaxed ${textBodyColor}`}>
-                    <ul className="list-disc pl-4 space-y-1.5">
-                      <li className={showMoreSiix ? "" : "line-clamp-3"}>
-                        Membuat system inventory management sparepart nozzle untuk mesin mounter berbasis website app menggunakan LARAVEL, XAMPP, MYSQL SERVER terintegrasi dengan scanner berbasis mobile app menggunakan FLUTTER untuk memudahkan monitoring stock sparepart dengan konsep MRP ketika stock akan habis otomatis membuat purchase order terintegrasi dengan system SAP.
-                      </li>
-                      {showMoreSiix && (
-                        <>
-                          <li>
-                            Membuat system checksheet berbasis website app LARAVEL, XAMPP, MYSQL SERVER untuk mereduce penggunaan kertas dan mempermudah team NPI dalam pengambilan data serta menyimpan hasil history pre production sampai produksi masal.
-                          </li>
-                          <li>
-                            Membuat system verification laser berbasis website app LARAVEL, XAMPP, MYSQL SERVER terhubung dengan ESP-32, untuk proses verifikasi hasil barcode agar content sudah sesuai dengan engineering drawing.
-                          </li>
-                          <li>
-                            Membuat system untuk memonitoring penggunaan solder paste berbasis web application LARAVEL dan MYSQL SERVER untuk mengkontrol penggunaan solder pasta pada tiap line di area produksi, mencegah penggunaan solder paste expired, memudahkan penanganan sisa solder paste, dan mengkontrol stock solder paste.
-                          </li>
-                          <li>
-                            Membuat system verification material pada proses pre production untuk mereduce penggunaan kertas, berbasis website app LARAVEL, XAMPP, MYSQL terintegrasi dengan mobile app FLUTTER untuk proses scan material pada label SAP guna mencegah kesalahan klasifikasi dan penggunaan material pada product.
-                          </li>
-                          <li>
-                            Membuat system untuk mengkontrol pengeringan cairan coating berbasis website menggunakan LARAVEL dan XAMPP MYSQL untuk memonitoring waktu pengeringan hasil cairan coating pada product.
-                          </li>
-                        </>
-                      )}
-                    </ul>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowMoreSiix(!showMoreSiix)}
-                      className="font-bold mt-1.5 text-slate-500 dark:text-slate-400 hover:underline inline-block text-[11px]"
-                    >
-                      {showMoreSiix ? "...Sembunyikan" : "...Selengkapnya"}
-                    </button>
-                  </div>
+            {/* ---------- ITEM 2: PT SAMINDO ---------- */}
+            <div className="flex items-start gap-3 w-full">
+              {/* KOLOM LOGO */}
+              <div className="flex flex-col items-center shrink-0 pt-[2px]">
+                <div className={`w-12 h-12 rounded-xl border bg-white flex items-center justify-center overflow-hidden p-1 ${niceAdminBorder}`}>
+                  <Image
+                    src="/assets/smd.png"
+                    alt="Samindo Electronics Logo"
+                    width={40}
+                    height={40}
+                    className="object-contain w-full h-full"
+                    unoptimized
+                  />
                 </div>
               </div>
 
-              {/* ---------- ITEM 2: PT SAMINDO ---------- */}
-              <div className="flex items-start gap-3 w-full">
-                {/* KOLOM LOGO */}
-                <div className="flex flex-col items-center shrink-0 pt-[2px]">
-                  <div className={`w-12 h-12 rounded-xl border bg-white flex items-center justify-center overflow-hidden p-1 z-10 ${niceAdminBorder}`}>
-                    <Image
-                      src="/assets/smd.png"
-                      alt="Samindo Electronics Logo"
-                      width={40}
-                      height={40}
-                      className="object-contain w-full h-full"
-                      unoptimized
-                    />
-                  </div>
-                </div>
+              {/* KONTEN PT SAMINDO */}
+              <div className="flex flex-col flex-1">
+                <h4 className={`text-sm font-bold leading-snug ${isDarkMode ? "text-white" : "text-slate-800"}`}>
+                  PT SAMINDO ELECTRONICS
+                </h4>
+                <p className="text-xs text-orange-500 font-bold">IT Staff</p>
+                <p className="text-[11px] text-slate-400 font-bold mb-1">
+                  Sep 2022 - Agus 2024 · Cikarang
+                </p>
 
-                {/* KONTEN PT SAMINDO */}
-                <div className="flex flex-col flex-1">
-                  <h4 className={`text-sm font-bold leading-snug ${isDarkMode ? "text-white" : "text-slate-800"}`}>
-                    PT SAMINDO ELECTRONICS
-                  </h4>
-                  <p className="text-xs text-orange-500 font-bold">IT Staff</p>
-                  <p className="text-[11px] text-slate-400 font-semibold mb-1.5">
-                    Sep 2022 - Agu 2024 · Cikarang
-                  </p>
+                <div className={`text-[11px] md:text-xs font-bold leading-relaxed ${textBodyColor}`}>
+                  <ul className="list-disc pl-4 space-y-1">
+                    <li className={showMoreSamindo ? "" : "line-clamp-3"}>
+                      Mengembangkan software ERP menggunakan Python dan MySQL Server (Production planning, Materials management, Quality management, Product Cost Controlling).
+                    </li>
+                    {showMoreSamindo && (
+                      <>
+                        <li>
+                          Mengembangkan modul Dashboard Monitoring Production Planning pada area SMT dari konfigurasi statis menjadi dinamis dengan validasi otoritas akun, memungkinkan penambahan line produksi baru secara mandiri sesuai kondisi aktual pabrik untuk menjamin akurasi pencatatan output produksi.
+                        </li>
+                        <li>
+                          Mengembangkan modul production planning pada hasil output proses after Mounter ke OEE dengan menambahkan remark proses activity jika ada downtime atau mesin berhenti, guna memudahkan tim melakukan analisa perbaikan masalah.
+                        </li>
+                        <li>
+                          Mengembangkan modul Materials management dalam inventory control stock material menggunakan MRP, mengatur batas minimum stock dengan indikator warna untuk mencegah stop line akibat kehabisan material.
+                        </li>
+                        <li>
+                          Mengembangkan modul Quality Management pada proses incoming material melalui sistem label barcode berstatus Hold atau Release bagi tim IQC, memastikan hanya material lolos inspeksi kualitas yang diserahkan ke proses produksi.
+                        </li>
+                        <li>
+                          Mengembangkan modul product cost controlling untuk status barang scrap dan repair, dengan mengatur lifetime PCB yang melewati batas waktu otomatis berstatus Scrap dan terblokir saat validasi di area OQC.
+                        </li>
+                        <li>
+                          Mengembangkan system MES untuk menghubungkan flow proses guna mendapatkan hasil traceability ke system ERP menggunakan SMEMA, Raspberry Pi, Backend Python, MySQL Server, dan Keyence.
+                        </li>
+                        <li>
+                          Mengembangkan traceability pada proses produksi dengan menghubungkan system MES ke mesin SPI dan AOI untuk mendapatkan data history quality hasil produksi (NG, OK, PASS) menggunakan sensor KEYENCE untuk pembacaan SERIAL NUMBER PCB.
+                        </li>
+                        <li>
+                          Mengembangkan traceability pada proses produksi dengan menghubungkan system MES ke mesin ICT dan ROUTER untuk mendapatkan data history quality hasil produksi (NG, OK, PASS) menggunakan sensor KEYENCE untuk pembacaan SERIAL NUMBER PCB.
+                        </li>
+                        <li>
+                          Mengembangkan system MES pada proses output OQC dengan interlock pencegah pengiriman jika ada product NG atau product yang lompat proses.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system WI Digital berbasis web application menggunakan LARAVEL dan MYSQL SERVER untuk mereduce penggunaan kertas.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system Checksheet digital berbasis web application menggunakan LARAVEL dan MYSQL SERVER.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system berbasis web application menggunakan LARAVEL dan MYSQL SERVER untuk control penggunaan STENCIL atau METALMASK di area produksi.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system inspection COATING MESIN menggunakan Python, Webcam, dan MYSQL untuk inspection hasil cairan coating.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system inventory sparepart machine berbasis web application dengan LARAVEL dan MYSQL terintegrasi dengan android FLUTTER dalam proses request penggunaan sparepart di area produksi.
+                        </li>
+                        <li>
+                          Improvisasi mengembangkan system control area rak master sample AOI dan SPI berbasis web application dengan LARAVEL dan MYSQL untuk mencegah master sample hilang serta memudahkan pencarian.
+                        </li>
+                      </>
+                    )}
+                  </ul>
 
-                  <div className={`text-[11px] md:text-xs font-medium leading-relaxed ${textBodyColor}`}>
-                    <ul className="list-disc pl-4 space-y-1.5">
-                      <li className={showMoreSamindo ? "" : "line-clamp-3"}>
-                        Mengembangkan software ERP menggunakan Python dan MySQL Server (Production planning, Materials management, Quality management, Product Cost Controlling).
-                      </li>
-                      {showMoreSamindo && (
-                        <>
-                          <li>
-                            Mengembangkan modul Dashboard Monitoring Production Planning pada area SMT dari konfigurasi statis menjadi dinamis dengan validasi otoritas akun, memungkinkan penambahan line produksi baru secara mandiri sesuai kondisi aktual pabrik untuk menjamin akurasi pencatatan output produksi.
-                          </li>
-                          <li>
-                            Mengembangkan modul production planning pada hasil output proses after Mounter ke OEE dengan menambahkan remark proses activity jika ada downtime atau mesin berhenti, guna memudahkan tim melakukan analisa perbaikan masalah.
-                          </li>
-                          <li>
-                            Mengembangkan modul Materials management dalam inventory control stock material menggunakan MRP, mengatur batas minimum stock dengan indikator warna untuk mencegah stop line akibat kehabisan material.
-                          </li>
-                          <li>
-                            Mengembangkan modul Quality Management pada proses incoming material melalui sistem label barcode berstatus Hold atau Release bagi tim IQC, memastikan hanya material lolos inspeksi kualitas yang diserahkan ke proses produksi.
-                          </li>
-                          <li>
-                            Mengembangkan modul product cost controlling untuk status barang scrap dan repair, dengan mengatur lifetime PCB yang melewati batas waktu otomatis berstatus Scrap dan terblokir saat validasi di area OQC.
-                          </li>
-                          <li>
-                            Mengembangkan system MES untuk menghubungkan flow proses guna mendapatkan hasil traceability ke system ERP menggunakan SMEMA, Raspberry Pi, Backend Python, MySQL Server, dan Keyence.
-                          </li>
-                          <li>
-                            Mengembangkan traceability pada proses produksi dengan menghubungkan system MES ke mesin SPI dan AOI untuk mendapatkan data history quality hasil produksi (NG, OK, PASS) menggunakan sensor KEYENCE untuk pembacaan SERIAL NUMBER PCB.
-                          </li>
-                          <li>
-                            Mengembangkan traceability pada proses produksi dengan menghubungkan system MES ke mesin ICT dan ROUTER untuk mendapatkan data history quality hasil produksi (NG, OK, PASS) menggunakan sensor KEYENCE untuk pembacaan SERIAL NUMBER PCB.
-                          </li>
-                          <li>
-                            Mengembangkan system MES pada proses output OQC dengan interlock pencegah pengiriman jika ada product NG atau product yang lompat proses.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system WI Digital berbasis web application menggunakan LARAVEL dan MYSQL SERVER untuk mereduce penggunaan kertas.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system Checksheet digital berbasis web application menggunakan LARAVEL dan MYSQL SERVER.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system berbasis web application menggunakan LARAVEL dan MYSQL SERVER untuk control penggunaan STENCIL atau METALMASK di area produksi.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system inspection COATING MESIN menggunakan Python, Webcam, dan MYSQL untuk inspection hasil cairan coating.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system inventory sparepart machine berbasis web application dengan LARAVEL dan MYSQL terintegrasi dengan android FLUTTER dalam proses request penggunaan sparepart di area produksi.
-                          </li>
-                          <li>
-                            Improvisasi mengembangkan system control area rak master sample AOI dan SPI berbasis web application dengan LARAVEL dan MYSQL untuk mencegah master sample hilang serta memudahkan pencarian.
-                          </li>
-                        </>
-                      )}
-                    </ul>
-
-                    <button
-                      type="button"
-                      onClick={() => setShowMoreSamindo(!showMoreSamindo)}
-                      className="font-bold mt-1.5 text-slate-500 dark:text-slate-400 hover:underline inline-block text-[11px]"
-                    >
-                      {showMoreSamindo ? "...Sembunyikan" : "...Selengkapnya"}
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowMoreSamindo(!showMoreSamindo)}
+                    className="font-bold mt-1 text-slate-500 dark:text-slate-400 hover:underline inline-block text-[11px]"
+                  >
+                    {showMoreSamindo ? "...Sembunyikan" : "...Selengkapnya"}
+                  </button>
                 </div>
               </div>
             </div>
