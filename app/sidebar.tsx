@@ -1,7 +1,8 @@
 "use client";
 
-import { BookOpen, Briefcase, Home, Mail, User } from "lucide-react";
+import { Mail, X } from "lucide-react";
 import Image from "next/image";
+import { useId } from "react";
 
 interface SidebarProps {
   isDarkMode: boolean;
@@ -12,99 +13,429 @@ interface SidebarProps {
   setIsMobileOpen: (value: boolean) => void;
 }
 
+interface CustomIconProps {
+  isActive: boolean;
+  isDarkMode: boolean;
+}
+
+// Helper warna dinamis (Normal: Abu-abu | Hover/Aktif: Oranye)
+const getIconColors = (isActive: boolean, isDarkMode: boolean) => {
+  if (isActive) {
+    return {
+      primary: "fill-orange-200 dark:fill-orange-500/30",
+      secondary: "fill-orange-300 dark:fill-orange-400/40",
+      accent: "fill-orange-500",
+      outline: "fill-orange-600 dark:fill-orange-400",
+    };
+  }
+  return {
+    primary: isDarkMode
+      ? "fill-slate-700 group-hover:fill-orange-500/30 transition-colors"
+      : "fill-slate-200 group-hover:fill-orange-200 transition-colors",
+    secondary: isDarkMode
+      ? "fill-slate-600 group-hover:fill-orange-400/40 transition-colors"
+      : "fill-slate-300 group-hover:fill-orange-300 transition-colors",
+    accent: isDarkMode
+      ? "fill-slate-500 group-hover:fill-orange-500 transition-colors"
+      : "fill-slate-300 group-hover:fill-orange-400 transition-colors",
+    outline: isDarkMode
+      ? "fill-slate-400 group-hover:fill-orange-400 transition-colors"
+      : "fill-slate-500 group-hover:fill-orange-600 transition-colors",
+  };
+};
+
+// 1. HOME ICON (Anton Kalashnyk - 24x24, Abu -> Oren)
+function HomeDuotoneIcon({ isActive, isDarkMode }: CustomIconProps) {
+  const c = getIconColors(isActive, isDarkMode);
+  return (
+    <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M39.5,17.5l-5-1l-1-3.786V6c0-0.276,0.224-0.5,0.5-0.5h5c0.275,0,0.5,0.224,0.5,0.5V17.5z" className={c.primary} />
+      <path d="M39.5,15.5c-0.276,0-0.5-0.224-0.5-0.5V6h-5v4c0,0.276-0.224,0.5-0.5,0.5S33,10.276,33,10V6c0-0.551,0.448-1,1-1h5c0.552,0,1,0.449,1,1v9C40,15.276,39.776,15.5,39.5,15.5z" className={c.outline} />
+      <path d="M44.824,22.194L24.646,5.04c-0.367-0.312-0.903-0.313-1.271,0L3.177,22.177c-0.209,0.178-0.236,0.493-0.061,0.704l1.589,1.915c0.175,0.212,0.487,0.239,0.696,0.062L23.327,9.648c0.367-0.312,0.903-0.313,1.271-0.001l18.001,15.229c0.209,0.178,0.521,0.149,0.695-0.062l1.591-1.916C45.06,22.687,45.032,22.372,44.824,22.194z" className={c.primary} />
+      <path d="M42.914,25.493c-0.234,0-0.458-0.083-0.64-0.236l-18-15.228c-0.179-0.153-0.441-0.154-0.624,0L5.725,25.239c-0.203,0.173-0.455,0.257-0.729,0.232c-0.266-0.023-0.507-0.15-0.677-0.356L2.731,23.2c-0.35-0.419-0.296-1.05,0.121-1.404L23.051,4.659c0.555-0.472,1.363-0.472,1.918,0l20.18,17.155c0.413,0.354,0.468,0.982,0.121,1.403l-1.592,1.917c-0.171,0.206-0.411,0.332-0.677,0.355C42.973,25.492,42.943,25.493,42.914,25.493z M23.964,8.913c0.34,0,0.68,0.118,0.957,0.353l18.001,15.228l1.902-2.3L44.5,22.575L24.321,5.421c-0.18-0.152-0.442-0.155-0.624,0L3.5,22.558l1.59,1.918L23.004,9.267C23.282,9.031,23.623,8.913,23.964,8.913z" className={c.outline} />
+      <path d="M24.5,44.5H40c0.275,0,0.5-0.224,0.5-0.5V26.353L24.644,13.04c-0.372-0.313-0.915-0.312-1.287,0.001L7.5,26.376V44c0,0.276,0.224,0.5,0.5,0.5h3.53H24.5z" className={c.primary} />
+      <path d="M40,45H24.5c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5H40V26.585L24.322,13.423c-0.186-0.156-0.457-0.156-0.645,0.001L8,26.609V44h3.53c0.276,0,0.5,0.224,0.5,0.5s-0.224,0.5-0.5,0.5H8c-0.552,0-1-0.449-1-1V26.376c0-0.147,0.065-0.288,0.178-0.383l15.856-13.335c0.561-0.471,1.372-0.47,1.931-0.001L40.821,25.97C40.935,26.064,41,26.205,41,26.353V44C41,44.551,40.552,45,40,45z" className={c.outline} />
+      <circle cx="24" cy="19" r="1.5" className="fill-white" />
+      <path d="M24,21c-1.103,0-2-0.897-2-2s0.897-2,2-2s2,0.897,2,2S25.103,21,24,21z M24,18c-0.552,0-1,0.449-1,1s0.448,1,1,1s1-0.449,1-1S24.552,18,24,18z" className={c.outline} />
+      <path d="M26.5,30.5H35c0.275,0,0.5,0.224,0.5,0.5v7c0,0.276-0.225,0.5-0.5,0.5h-8c-0.276,0-0.5-0.224-0.5-0.5v-5.5V30.5z" className={c.secondary} />
+      <path d="M35,39h-8c-0.552,0-1-0.449-1-1v-5.5c0-0.276,0.224-0.5,0.5-0.5s0.5,0.224,0.5,0.5V38h8v-7h-8.5c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5H35c0.552,0,1,0.449,1,1v7C36,38.551,35.552,39,35,39z" className={c.outline} />
+      <path d="M22.5,44.5h-9V31c0-0.276,0.224-0.5,0.5-0.5h8c0.275,0,0.5,0.224,0.5,0.5V44.5z" className={c.accent} />
+      <path d="M22.5,45c-0.276,0-0.5-0.224-0.5-0.5V31h-8v13.5c0,0.276-0.224,0.5-0.5,0.5S13,44.776,13,44.5V31c0-0.551,0.448-1,1-1h8c0.552,0,1,0.449,1,1v13.5C23,44.776,22.776,45,22.5,45z" className={c.outline} />
+      <path d="M20.5,38c-0.276,0-0.5-0.224-0.5-0.5v-1c0-0.276,0.224-0.5,0.5-0.5s0.5,0.224,0.5,0.5v1C21,37.776,20.776,38,20.5,38z" className={c.outline} />
+      <path d="M22.5,45h-9c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h9c0.276,0,0.5,0.224,0.5,0.5S22.776,45,22.5,45z" className={c.outline} />
+    </svg>
+  );
+}
+
+// 2. ABOUT / PROFILE ICON (Human Cannonball - Warna Asli, 24x24)
+function AboutColorIcon() {
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+      height="24"
+      width="24"
+      version="1.1"
+      id={`${id}-1`}
+      viewBox="0 0 512 512"
+      xmlSpace="preserve"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path style={{ fill: "rgb(255, 211, 174)" }} d="M383.937,253.822c-1.278,26.36-10.521,50.614-25.382,70.424 c-23.333,31.137-60.536,51.281-102.436,51.281c-35.339,0-67.339-14.331-90.499-37.491c-4.34-4.34-8.368-8.99-12.064-13.928 c-15.425-20.616-24.76-46.044-25.37-73.636l0.426-0.012c0.357,21.664,18.015,39.057,39.69,39.057H209.5 c16.495,0,29.871-13.376,29.871-29.871v-5.318c0-9.186,7.517-17.209,16.702-17.232c4.65-0.012,8.84,1.865,11.879,4.904 c3.039,3.016,4.904,7.217,4.904,11.833v5.825c0,16.484,13.364,29.86,29.859,29.86h41.209c21.675,0,39.345-17.382,39.69-39.057h0.334 L383.937,253.822z" />
+      <path style={{ fill: "rgb(219, 169, 131)" }} d="M127.714,207.594v34.372c0,2.187,0.058,4.363,0.15,6.527c2.083,43.661,24.875,81.901,58.752,105.107 c0.288,0.207,0.599,0.414,0.886,0.61c21.537,14.492,47.483,22.964,75.409,22.964c9.879,0,19.502-1.08,28.776-3.092 c-16.945-3.675-32.712-10.507-46.63-19.873c-0.288-0.196-0.599-0.403-0.886-0.61c-33.877-23.206-56.669-61.446-58.752-105.107 c-0.092-2.164-0.15-4.34-0.15-6.527v-34.372" />
+      <polygon style={{ fill: "rgb(247, 178, 57)" }} points="297.144,89.698 276.574,109.75 281.432,138.068 256.004,124.703 230.576,138.068 235.434,109.75 214.852,89.698 243.284,85.577 256.004,59.816 268.712,85.577 " />
+      <g>
+        <path style={{ fill: "rgb(43, 165, 247)" }} d="M256.119,375.528l-48.162,54.861l-54.539-97.187v-8.944l0.138-0.15 c3.695,4.938,7.724,9.589,12.064,13.928C188.78,361.197,220.78,375.528,256.119,375.528z" />
+        <path style={{ fill: "rgb(43, 165, 247)" }} d="M358.579,324.258v9.358l-54.297,96.773l-48.162-54.861c41.9,0,79.104-20.144,102.436-51.281 L358.579,324.258z" />
+        <path style={{ fill: "rgb(43, 165, 247)" }} d="M358.579,333.616v-9.358h31.045c38.688,0,70.056,31.367,70.056,70.056v109.055H358.578 L358.579,333.616L358.579,333.616z" />
+        <path style={{ fill: "rgb(43, 165, 247)" }} d="M153.418,333.202v170.167H52.328V394.314c0-38.688,31.356-70.056,70.056-70.056h31.034V333.202z" />
+      </g>
+      <path style={{ fill: "rgb(33, 151, 216)" }} d="M153.418,324.885v-0.627h-31.034c-38.7,0-70.056,31.367-70.056,70.056v109.055h40.288V394.314 C92.617,358.764,119.098,329.416,153.418,324.885z" />
+      <g>
+        <polygon style={{ fill: "rgb(247, 178, 57)" }} points="256.119,375.528 256.119,503.369 153.418,503.369 153.418,333.202 207.957,430.389  " />
+        <polygon style={{ fill: "rgb(247, 178, 57)" }} points="358.579,333.616 358.579,503.369 256.119,503.369 256.119,375.528 304.281,430.389  " />
+      </g>
+      <g>
+        <path style={{ fill: "rgb(249, 84, 40)" }} d="M174.932,180.117h162.144c-12.697,14.089-29.031,24.852-47.517,30.815 c-10.567,3.419-21.848,5.261-33.555,5.261c-11.707,0-22.987-1.842-33.555-5.261C203.951,204.969,187.629,194.207,174.932,180.117z" />
+        <path style={{ fill: "rgb(249, 84, 40)" }} d="M383.949,250.461l0.138-29.779c0.012-3.419-0.391-6.734-1.174-9.899 c-4.351-17.6-20.259-30.665-39.206-30.665h-6.63H174.932h-6.4c-18.959,0-34.867,13.065-39.206,30.665 c-0.783,3.108-1.186,6.366-1.186,9.715v26.752v0.299v23.908c-24.277,0-28.121-38.251-28.121-70.067 c0-14.769,0.829-28.156,0.829-35.684c0-85.987,69.158-156.837,155.157-157.068c42.994,0.115,81.786,17.888,109.826,46.378 s45.33,67.696,45.33,110.69c0,23.736,8.242,105.752-27.304,105.752l0.081-17.635L383.949,250.461z M276.574,109.75l20.57-20.052 l-28.432-4.121l-12.708-25.762l-12.72,25.762l-28.432,4.121l20.582,20.052l-4.858,28.317l25.428-13.364l25.428,13.364 L276.574,109.75z" />
+      </g>
+      <path style={{ fill: "rgb(229, 71, 40)" }} d="M159.553,165.705c0-75.945,53.951-140.069,125.801-154.174c-9.5-1.865-19.309-2.867-29.351-2.894 c-85.999,0.23-155.157,71.08-155.157,157.068c0,7.528-0.829,20.915-0.829,35.684c0,31.816,3.845,70.067,28.121,70.067v-23.908 v-0.299v-26.752c0-3.35,0.403-6.607,1.186-9.715c3.598-14.592,15.152-26.06,29.801-29.554 C159.337,174.926,159.553,169.549,159.553,165.705z" />
+      <g>
+        <path style={{ fill: "rgb(219, 169, 131)" }} d="M222.449,210.932h-6.745h-26.683h-59.074l-0.622-0.15c4.34-17.6,20.248-30.665,39.206-30.665h6.4 C187.629,194.207,203.951,204.969,222.449,210.932z" />
+        <path style={{ fill: "rgb(219, 169, 131)" }} d="M382.913,210.782l-0.633,0.15h-71.667h-14.308h-6.745c18.487-5.963,34.821-16.725,47.517-30.815 h6.63C362.653,180.117,378.562,193.182,382.913,210.782z" />
+      </g>
+      <path style={{ fill: "rgb(162, 214, 244)" }} d="M128.612,250.461l-0.426,0.012c-0.035-0.967-0.046-1.945-0.046-2.924v-0.299v-26.752 c0-3.35,0.403-6.607,1.186-9.715l0.622,0.15h59.074h26.682h6.745c10.567,3.419,21.848,5.261,33.555,5.261 c11.707,0,22.987-1.842,33.555-5.261h6.745h14.308h71.667l0.633-0.15c0.783,3.166,1.186,6.481,1.174,9.899l-0.138,29.779h-0.334 c-0.345,21.675-18.015,39.057-39.69,39.057h-41.209c-16.495,0-29.86-13.376-29.86-29.86v-5.825c0-4.616-1.865-8.817-4.904-11.833 c-3.039-3.039-7.229-4.915-11.879-4.904c-9.186,0.023-16.702,8.046-16.702,17.232v5.318c0,16.495-13.376,29.871-29.871,29.871 h-41.198C146.627,289.518,128.969,272.125,128.612,250.461z" />
+      <g>
+        <path style={{ fill: "rgb(51, 51, 51)" }} d="M389.618,315.628h-15.102c6.409-11.105,11.293-23.194,14.384-35.974 c5.86-1.019,11.131-3.827,15.44-8.289c16.931-17.528,17.011-57.625,15.756-93.832c-0.165-4.744-0.306-8.839-0.306-11.823 c0-91.121-73.465-165.459-163.815-165.71C165.673,0.252,92.207,74.589,92.207,165.71c0,2.984-0.142,7.079-0.306,11.823 c-1.254,36.208-1.174,76.304,15.757,93.833c4.368,4.523,9.724,7.349,15.681,8.331c3.091,12.766,7.971,24.84,14.374,35.933h-15.331 c-43.391,0-78.691,35.301-78.691,78.691v109.046c0,4.768,3.865,8.633,8.633,8.633h407.352c4.769,0,8.633-3.865,8.633-8.633V394.32 C468.309,350.929,433.009,315.628,389.618,315.628z M340.829,188.749h2.873c8.509,0,16.5,3.321,22.502,9.35 c1.304,1.31,2.47,2.717,3.512,4.198h-44.452C330.807,198.271,336.018,193.74,340.829,188.749z M256.004,207.558 c-21.14,0-41.604-6.698-58.529-18.809h117.051C297.597,200.86,277.136,207.558,256.004,207.558z M168.528,188.749h2.65 c4.808,4.992,10.018,9.522,15.561,13.548h-44.202C148.285,194.113,157.789,188.749,168.528,188.749z M136.801,219.564h84.467 c11.151,3.446,22.85,5.261,34.736,5.261c11.88,0,23.578-1.815,34.728-5.261h84.699c0.01,0.359-0.113,30.759-0.113,30.759 l-0.045-0.001c-0.274,16.85-14.247,30.558-31.148,30.558h-41.307c-11.74,0-21.292-9.521-21.292-21.225v-5.821 c0-6.8-2.65-13.178-7.45-17.949c-4.8-4.79-11.177-7.426-17.962-7.426c-0.022,0-0.043,0-0.066,0 c-13.741,0.033-25.35,11.882-25.35,25.872v5.312c0,11.709-9.556,21.236-21.303,21.236h-41.292 c-16.903,0-30.875-13.71-31.148-30.561L136.801,219.564z M168.105,298.145h41.292c21.268,0,38.57-17.272,38.57-38.502v-5.312 c0-4.574,3.797-8.595,8.127-8.606c0.007,0,0.014,0,0.021,0c2.181,0,4.228,0.845,5.78,2.393c1.526,1.518,2.368,3.548,2.368,5.715 v5.821c0,21.224,17.296,38.492,38.558,38.492h41.307c8.104,0,15.772-2.035,22.518-5.613 c-17.796,43.571-60.632,74.358-110.529,74.358s-92.731-30.786-110.529-74.358C152.333,296.11,160,298.145,168.105,298.145z M334.057,359.673l-31.339,55.856l-28.582-32.562C296.194,380.047,316.604,371.842,334.057,359.673z M238.094,382.966 l-28.583,32.562l-31.338-55.857C195.625,371.842,216.036,380.047,238.094,382.966z M162.052,366.228l38.37,68.389 c1.371,2.444,3.842,4.069,6.628,4.362c0.302,0.032,0.602,0.047,0.902,0.047c2.469,0,4.839-1.06,6.488-2.938l33.042-37.642v96.286 h-85.43V366.228z M264.749,398.446l33.041,37.642c1.848,2.105,4.602,3.183,7.39,2.89c2.786-0.292,5.256-1.919,6.628-4.362 l38.141-67.98v128.094h-85.2L264.749,398.446L264.749,398.446z M119.511,258.752c-12.647-14.424-11.101-59.025-10.353-80.622 c0.169-4.904,0.317-9.139,0.317-12.42c0-81.627,65.742-148.219,146.5-148.444c80.807,0.224,146.549,66.817,146.549,148.444 c0,3.282,0.147,7.518,0.317,12.422c0.746,21.564,2.288,66.06-10.294,80.555v-37.963c0.06-13.135-4.839-25.496-14.107-34.805 c-9.266-9.309-21.604-14.435-34.739-14.435H168.528c-27.028,0-49.017,21.989-49.017,49.017 C119.511,220.501,119.511,258.752,119.511,258.752z M60.957,394.32c0-33.87,27.555-61.425,61.425-61.425h22.404v161.838H60.957 V394.32z M451.043,494.732h-83.829V332.895h22.404c33.87,0,61.425,27.555,61.425,61.425V494.732z" />
+        <path style={{ fill: "rgb(51, 51, 51)" }} d="M226.153,112.769l-4.089,23.839c-0.555,3.239,0.776,6.512,3.435,8.443 c2.658,1.932,6.183,2.187,9.091,0.657l21.409-11.255l21.41,11.255c1.264,0.664,2.643,0.992,4.016,0.992 c1.791,0,3.572-0.556,5.075-1.648c2.659-1.932,3.991-5.205,3.434-8.443l-4.089-23.839l17.322-16.884 c2.353-2.294,3.199-5.724,2.184-8.85c-1.015-3.125-3.717-5.403-6.97-5.875l-23.936-3.477l-10.705-21.691 c-1.455-2.947-4.456-4.813-7.742-4.813s-6.287,1.866-7.742,4.813l-10.705,21.691l-23.936,3.477 c-3.252,0.473-5.953,2.75-6.969,5.875s-0.168,6.557,2.184,8.85L226.153,112.769z M244.528,94.115 c2.812-0.409,5.242-2.174,6.5-4.723l4.972-10.074l4.972,10.074c1.258,2.549,3.688,4.314,6.5,4.723l11.116,1.615l-8.044,7.841 c-2.035,1.983-2.963,4.842-2.482,7.641l1.898,11.072l-9.944-5.228c-1.258-0.661-2.637-0.992-4.017-0.992 c-1.38,0-2.759,0.33-4.017,0.992l-9.943,5.227l1.899-11.072c0.48-2.801-0.448-5.659-2.483-7.641l-8.044-7.841L244.528,94.115z" />
+        <path style={{ fill: "rgb(51, 51, 51)" }} d="M204.896,261.363c4.768,0,8.633-3.865,8.633-8.633v-13.833c0-4.768-3.865-8.633-8.633-8.633 s-8.633,3.865-8.633,8.633v13.833C196.263,257.498,200.128,261.363,204.896,261.363z" />
+        <path style={{ fill: "rgb(51, 51, 51)" }} d="M307.333,261.363c4.769,0,8.633-3.865,8.633-8.633v-13.833c0-4.768-3.864-8.633-8.633-8.633 s-8.633,3.865-8.633,8.633v13.833C298.699,257.498,302.564,261.363,307.333,261.363z" />
+        <path style={{ fill: "rgb(51, 51, 51)" }} d="M256.115,340.538c10.081,0,19.562-3.93,26.697-11.066c3.372-3.372,3.372-8.838-0.001-12.21 c-3.37-3.372-8.837-3.37-12.209,0c-3.873,3.875-9.019,6.008-14.488,6.008c-5.468,0-10.613-2.134-14.488-6.008 c-3.372-3.372-8.838-3.372-12.209,0c-3.372,3.372-3.372,8.837,0,12.209C236.553,336.608,246.034,340.538,256.115,340.538z" />
+      </g>
+    </svg>
+  );
+}
+
+// 3. PROJECT ICON (Contract - Warna Asli, 24x24)
+function ProjectColorIcon() {
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+      height="24"
+      width="24"
+      version="1.1"
+      id={`${id}-1`}
+      viewBox="0 0 481.632 481.632"
+      xmlSpace="preserve"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path style={{ fill: "rgb(14, 224, 184)" }} d="M379.216,0.8h-276.8c-12,0-21.6,9.6-21.6,20.8v284l136.8,132h161.6c12,0,21.6-9.6,21.6-21.6V21.6 C400.816,10.4,391.216,0.8,379.216,0.8z" />
+      <path style={{ fill: "rgb(208, 240, 244)" }} d="M379.216,0.8h-276.8c-12,0-21.6,9.6-21.6,20.8v284l136.8,132h161.6c12,0,21.6-9.6,21.6-21.6V21.6 C400.816,10.4,391.216,0.8,379.216,0.8z" />
+      <path style={{ fill: "rgb(185, 233, 234)" }} d="M400.816,341.6v-320c0-11.2-9.6-20.8-21.6-20.8h-276.8c-12,0-21.6,9.6-21.6,20.8" />
+      <path style={{ fill: "rgb(163, 229, 229)" }} d="M400.816,341.6v-320c0-11.2-9.6-20.8-21.6-20.8h-174.4" />
+      <path style={{ fill: "rgb(185, 233, 234)" }} d="M200.816,311.2v106.4c0,1.6,0,3.2,0.8,4.8l16.8,16c0.8,0,2.4,0,4,0h111.2L200.816,311.2 L200.816,311.2z" />
+      <path style={{ fill: "rgb(163, 229, 229)" }} d="M200.816,311.2v106.4c0,1.6,0,3.2,0.8,4.8l16.8,16c0.8,0,2.4,0,4,0h56.8l-64-106.4L200.816,311.2z" />
+      <path style={{ fill: "rgb(52, 191, 206)" }} d="M217.616,437.6L217.616,437.6V327.2c0-12-9.6-21.6-21.6-21.6h-115.2L217.616,437.6z" />
+      <polyline style={{ fill: "rgb(54, 182, 204)" }} points="80.816,306.4 217.616,437.6 218.416,437.6 218.416,328" />
+      <path style={{ fill: "rgb(255, 255, 255)" }} d="M90.416,306.4L90.416,306.4V21.6c0-12,9.6-21.6,21.6-21.6h-9.6c-12,0.8-21.6,10.4-21.6,21.6v284l0,0 h9.6V306.4z" />
+      <path style={{ fill: "rgb(163, 229, 229)" }} d="M384.816,345.6c0,34.4-5.6,85.6-40,85.6c-35.2,0-85.6-51.2-85.6-85.6c0-35.2,28-63.2,63.2-63.2 C356.816,282.4,384.816,310.4,384.816,345.6z" />
+      <g>
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,68.8c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,64.8,350.416,66.4,350.416,68.8L350.416,68.8z" />
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,100.8c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,96.8,350.416,98.4,350.416,100.8L350.416,100.8z" />
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,132.8c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,128.8,350.416,131.2,350.416,132.8L350.416,132.8z" />
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,164.8c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,161.6,350.416,163.2,350.416,164.8L350.416,164.8z" />
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,197.6c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,193.6,350.416,195.2,350.416,197.6L350.416,197.6z" />
+        <path style={{ fill: "rgb(54, 182, 204)" }} d="M350.416,229.6c0,2.4-1.6,4-4,4h-212c-2.4,0-4-1.6-4-4l0,0c0-2.4,1.6-4,4-4h212 C348.816,225.6,350.416,227.2,350.416,229.6L350.416,229.6z" />
+      </g>
+      <path style={{ fill: "rgb(255, 60, 0)" }} d="M352.016,371.2h-60.8c-4,0-8,3.2-8,8v94.4c0,3.2,1.6,5.6,4.8,7.2c0.8,0,1.6,0.8,3.2,0.8 c2.4,0,4-0.8,5.6-2.4l24.8-24.8l24.8,24.8c2.4,2.4,5.6,3.2,8.8,1.6c3.2-0.8,4.8-4,4.8-7.2v-94.4 C360.016,375.2,356.016,371.2,352.016,371.2z" />
+      <path style={{ fill: "rgb(206, 44, 0)" }} d="M360.016,379.2c0-4-3.2-8-8-8h-60.8c-4,0-8,3.2-8,8v38.4l36.8,36.8l0.8-0.8l24.8,24.8 c2.4,2.4,5.6,3.2,8.8,1.6c3.2-0.8,4.8-4,4.8-7.2v-93.6H360.016z" />
+      <circle style={{ fill: "rgb(239, 179, 12)" }} cx="321.616" cy="345.6" r="63.2" />
+      <path style={{ fill: "rgb(255, 213, 8)" }} d="M263.216,349.6c0-35.2,28-63.2,63.2-63.2c16,0,31.2,6.4,42.4,16.8c-11.2-12.8-28-20.8-46.4-20.8 c-35.2,0-63.2,28-63.2,63.2c0,18.4,8,35.2,20.8,46.4C269.616,380.8,263.216,365.6,263.216,349.6z" />
+      <path style={{ fill: "rgb(237, 157, 15)" }} d="M366.416,300.8c24.8,24.8,24.8,64.8,0,88.8c-24.8,24.8-64.8,24.8-88.8,0" />
+    </svg>
+  );
+}
+
+// 4. BLOG ICON (Document file page paper by Anton Kalashnyk - 24x24, Abu -> Oren)
+function BlogDuotoneIcon({ isActive, isDarkMode }: CustomIconProps) {
+  const c = getIconColors(isActive, isDarkMode);
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+      width="24"
+      height="24"
+      viewBox="0 0 48 48"
+      id={`${id}-1`}
+      version="1.1"
+      xmlSpace="preserve"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g id={`${id}-2`}>
+        <path
+          d="M41,45.5H12c-0.276,0-0.5-0.224-0.5-0.5V14.5l8-8H41c0.276,0,0.5,0.224,0.5,0.5v38 C41.5,45.276,41.276,45.5,41,45.5z"
+          className={c.primary}
+        />
+        <path
+          d="M41,45H12v-1.586c0-0.276,0.224-0.5,0.5-0.5s0.5,0.224,0.5,0.5V44h27V8h-1.586c-0.276,0-0.5-0.224-0.5-0.5 s0.224-0.5,0.5-0.5H41V45z"
+          className="fill-white"
+        />
+        <path
+          d="M41,46H12c-0.551,0-1-0.449-1-1v-1.5c0-0.276,0.224-0.5,0.5-0.5s0.5,0.224,0.5,0.5V45h29V7h-2.5 C38.223,7,38,6.776,38,6.5S38.223,6,38.5,6H41c0.551,0,1,0.449,1,1v38C42,45.551,41.551,46,41,46z"
+          className={c.outline}
+        />
+        <path
+          d="M36,41.5H7c-0.276,0-0.5-0.224-0.5-0.5V10.5l8-8H36c0.276,0,0.5,0.224,0.5,0.5v38 C36.5,41.276,36.276,41.5,36,41.5z"
+          className={c.primary}
+        />
+        <path
+          d="M36,41H7V10.707L14.707,3H36V41z M8,40h27V4H15.121L8,11.121V40z"
+          className="fill-white"
+        />
+        <path
+          d="M36,42H7c-0.551,0-1-0.449-1-1V10.293L14.292,2H36c0.551,0,1,0.449,1,1v38C37,41.551,36.551,42,36,42z M36,41v0.5V41L36,41z M7,10.707V41h29V3H14.707L7,10.707z"
+          className={c.outline}
+        />
+        <path
+          d="M14,10.5H6.5l8-8V10C14.5,10.276,14.276,10.5,14,10.5z"
+          className={c.accent}
+        />
+        <path
+          d="M9.426,9.488c-0.128,0-0.256-0.049-0.354-0.146c-0.195-0.195-0.195-0.512,0-0.707l3.573-3.573 c0.195-0.195,0.512-0.195,0.707,0s0.195,0.512,0,0.707L9.779,9.342C9.682,9.439,9.554,9.488,9.426,9.488z"
+          className="fill-white"
+        />
+        <path
+          d="M14,11H6.5c-0.202,0-0.385-0.122-0.462-0.309c-0.078-0.187-0.035-0.402,0.108-0.545l8-8 c0.195-0.195,0.512-0.195,0.707,0s0.195,0.512,0,0.707L7.707,10H14V5.5C14,5.224,14.224,5,14.5,5S15,5.224,15,5.5V10 C15,10.551,14.551,11,14,11z"
+          className={c.outline}
+        />
+        <g>
+          <path d="M30.5,27h-18c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h18c0.276,0,0.5,0.224,0.5,0.5 S30.776,27,30.5,27z" className={c.outline} />
+          <path d="M30.5,24h-18c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h18c0.276,0,0.5,0.224,0.5,0.5 S30.776,24,30.5,24z" className={c.outline} />
+          <path d="M30.5,21h-18c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h18c0.276,0,0.5,0.224,0.5,0.5 S30.776,21,30.5,21z" className={c.outline} />
+          <path d="M25.5,30h-13c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h13c0.276,0,0.5,0.224,0.5,0.5 S25.776,30,25.5,30z" className={c.outline} />
+          <path d="M25.5,15h-8c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h8c0.276,0,0.5,0.224,0.5,0.5S25.776,15,25.5,15 z" className={c.outline} />
+          <path d="M30.5,18h-18c-0.276,0-0.5-0.224-0.5-0.5s0.224-0.5,0.5-0.5h18c0.276,0,0.5,0.224,0.5,0.5 S30.776,18,30.5,18z" className={c.outline} />
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+// 5. CONTACT ICON (Delivered email envelope by Anton Kalashnyk - 24x24, Abu -> Oren)
+function ContactDuotoneIcon({ isActive, isDarkMode }: CustomIconProps) {
+  const c = getIconColors(isActive, isDarkMode);
+  const id = useId();
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      xmlnsXlink="http://www.w3.org/1999/xlink"
+      width="24"
+      height="24"
+      viewBox="0 0 48 48"
+      id={`${id}-1`}
+      version="1.1"
+      xmlSpace="preserve"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <g id={`${id}-2`}>
+        <path
+          d="M43.5,40.5h-39c-1.104,0-2-0.896-2-2V13.375C2.5,10.683,4.683,8.5,7.375,8.5h33.25 c2.692,0,4.875,2.183,4.875,4.875V38.5C45.5,39.604,44.604,40.5,43.5,40.5z"
+          className={c.primary}
+        />
+        <path
+          d="M43.5,41h-39C3.121,41,2,39.878,2,38.5V16c0-0.276,0.224-0.5,0.5-0.5S3,15.724,3,16v22.5 C3,39.327,3.673,40,4.5,40h39c0.827,0,1.5-0.673,1.5-1.5V13.375C45,10.962,43.037,9,40.625,9H7.375c-0.276,0-0.5-0.224-0.5-0.5 S7.099,8,7.375,8h33.25C43.589,8,46,10.411,46,13.375V38.5C46,39.878,44.879,41,43.5,41z"
+          className={c.outline}
+        />
+        <path
+          d="M45,40.205c-0.119,0-0.239-0.042-0.334-0.128L26.365,23.615c-1.203-0.827-2.951-0.827-4.204,0.04 c-0.226,0.156-0.539,0.102-0.695-0.126c-0.157-0.227-0.101-0.539,0.127-0.696c1.611-1.115,3.779-1.115,5.391,0l18.351,16.501 c0.206,0.185,0.223,0.5,0.038,0.706C45.273,40.149,45.137,40.205,45,40.205z"
+          className={c.outline}
+        />
+        <path
+          d="M3.288,40.205c-0.137,0-0.273-0.056-0.372-0.166c-0.185-0.206-0.168-0.521,0.038-0.706l18.301-16.462 c1.661-1.155,3.829-1.156,5.44-0.04c0.228,0.157,0.284,0.469,0.127,0.696s-0.469,0.282-0.695,0.126 c-1.252-0.866-3.002-0.866-4.254,0L3.622,40.077C3.527,40.163,3.407,40.205,3.288,40.205z"
+          className={c.outline}
+        />
+        <path
+          d="M3.5,35.885c-0.276,0-0.5-0.224-0.5-0.5V17c0-0.276,0.224-0.5,0.5-0.5S4,16.724,4,17v18.385 C4,35.661,3.776,35.885,3.5,35.885z"
+          className="fill-white"
+        />
+        <path
+          d="M21.719,29.73L2.5,13.76V10.5c0-1.104,0.896-2,2-2h39c1.104,0,2,0.896,2,2v3.26L26.281,29.73 C24.926,30.757,23.074,30.757,21.719,29.73z"
+          className={c.secondary}
+        />
+        <path
+          d="M3.5,14.787c-0.276,0-0.5-0.224-0.5-0.5V10.5C3,9.673,3.673,9,4.5,9h39C43.776,9,44,9.224,44,9.5 S43.776,10,43.5,10h-39C4.225,10,4,10.224,4,10.5v3.787C4,14.563,3.776,14.787,3.5,14.787z"
+          className="fill-white"
+        />
+        <path
+          d="M23.994,31.005c-0.905,0-1.807-0.292-2.577-0.876c-0.006-0.004-0.012-0.009-0.018-0.014L2.181,14.145 C2.066,14.049,2,13.908,2,13.76V10.5C2,9.122,3.121,8,4.5,8h39c1.379,0,2.5,1.122,2.5,2.5v3.26c0,0.148-0.066,0.29-0.181,0.385 L26.601,30.115C25.817,30.708,24.904,31.005,23.994,31.005z M22.029,29.338c1.182,0.89,2.769,0.888,3.95-0.006L45,13.525V10.5 C45,9.673,44.327,9,43.5,9h-39C3.673,9,3,9.673,3,10.5v3.025L22.029,29.338z"
+          className={c.outline}
+        />
+      </g>
+    </svg>
+  );
+}
+
 export default function Sidebar({
   isDarkMode,
   activeTab,
   setActiveTab,
   isSidebarCollapsed,
   isMobileOpen,
-  setIsMobileOpen
+  setIsMobileOpen,
 }: SidebarProps) {
-  
   const menuItems = [
-    { label: "Home", tab: "Home", icon: <Home size={20} /> },
-    { label: "About", tab: "About", icon: <User size={20} /> },
-    { label: "Project", tab: "Project", icon: <Briefcase size={20} /> },
-    { label: "Blog", tab: "Blog", icon: <BookOpen size={20} /> },
-    { label: "Contact", tab: "Contact", icon: <Mail size={20} /> }
+    {
+      label: "Home",
+      tab: "Home",
+      renderIcon: (isActive: boolean) => (
+        <HomeDuotoneIcon isActive={isActive} isDarkMode={isDarkMode} />
+      ),
+    },
+    {
+      label: "About",
+      tab: "About",
+      renderIcon: () => <AboutColorIcon />,
+    },
+    {
+      label: "Project",
+      tab: "Project",
+      renderIcon: () => <ProjectColorIcon />,
+    },
+    {
+      label: "Blog",
+      tab: "Blog",
+      renderIcon: (isActive: boolean) => (
+        <BlogDuotoneIcon isActive={isActive} isDarkMode={isDarkMode} />
+      ),
+    },
+    {
+      label: "Contact",
+      tab: "Contact",
+      renderIcon: (isActive: boolean) => (
+        <ContactDuotoneIcon isActive={isActive} isDarkMode={isDarkMode} />
+      ),
+    },
   ];
 
-  // Mengunci warna border soft premium sesuai gambar image_07ea09.png
-  // Saat mode terang: menggunakan campuran warna dasar NiceAdmin (#cddfff / #e0e9f7)
-  const niceAdminBorder = isDarkMode ? "border-slate-800/80" : "border-[#e0e9f7]";
+  const niceAdminBorder = isDarkMode
+    ? "border-slate-800/80"
+    : "border-[#e0e9f7]";
 
   return (
     <>
-      {/* SIDEBAR CONTAINER - Menggunakan border soft akurat sesuai gambar */}
-      <aside className={`fixed top-0 bottom-0 left-0 z-50 border-r transition-all duration-300 flex flex-col justify-between rounded-none ${
-        isSidebarCollapsed ? "w-20" : "w-64"
-      } ${
-        isDarkMode ? "bg-[#111c30] text-slate-300" : "bg-white text-slate-700"
-      } ${niceAdminBorder} ${
-        isMobileOpen ? "translate-x-0 w-64" : "-translate-x-full md:translate-x-0"
-      }`}>
-        
+      {/* SIDEBAR CONTAINER */}
+      <aside
+        className={`fixed top-0 bottom-0 left-0 z-50 border-r transition-all duration-300 flex flex-col justify-between rounded-none ${
+          isSidebarCollapsed ? "w-20" : "w-64"
+        } ${
+          isDarkMode ? "bg-[#111c30] text-slate-300" : "bg-white text-slate-700"
+        } ${niceAdminBorder} ${
+          isMobileOpen
+            ? "translate-x-0 w-64"
+            : "-translate-x-full md:translate-x-0"
+        }`}
+      >
         {/* ==================== BAGIAN ATAS S/D MENU NAVIGASI ==================== */}
         <div className="w-full">
-          {/* 1. LOGO AREA - Border bawah soft sesuai image_07ea09.png */}
-          <div className={`h-16 flex items-center border-b ${niceAdminBorder} ${
-            isSidebarCollapsed ? "justify-center" : "px-6 justify-start"
-          }`}>
-            <span className={`text-base font-black tracking-tight uppercase ${
-              isDarkMode ? "text-white" : "text-[#012970]"
-            }`}>
-              {isSidebarCollapsed ? "AJ" : <>AJITECH    </>}
-            </span>
-          </div>
+          {/* WRAPPER BACKGROUND IMAGE FULL SAMPAI ATAS */}
+          <div className="relative w-full">
+            {/* Background Image Sidebar (/assets/sidebar.png) */}
+            <div
+              className={`absolute top-0 left-0 right-0 shadow-sm overflow-hidden ${
+                isSidebarCollapsed ? "h-16" : "h-40 rounded-b-[40px]"
+              }`}
+            >
+              <Image
+                src="/assets/sidebar.png"
+                alt="Sidebar Background"
+                fill
+                className="object-cover object-center"
+                priority
+                unoptimized
+              />
+            </div>
 
-          {/* 2. PROFILE AREA (GRADASI TETAP h-24) */}
-          {!isSidebarCollapsed ? (
-            <div className="w-full pb-5 text-center relative">
-              <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-br from-red-600 via-orange-500 to-amber-400 rounded-b-[40px] shadow-sm" />
-              
-              {/* Avatar Murni Bulat Polos Tanpa Border */}
-              <div className="relative pt-8 z-10">
-                <div className="w-20 h-20 mx-auto rounded-full overflow-hidden shadow-md">
-                  <Image 
-                    src="/assets/aji.jpg" 
-                    alt="M. Ignazi" 
-                    width={80} 
-                    height={80} 
+            {/* 1. LOGO AREA + TOMBOL CLOSE KOTAK (MOBILE) */}
+            <div
+              className={`relative z-10 h-16 flex items-center ${
+                isSidebarCollapsed ? "justify-center" : "px-6 justify-between"
+              }`}
+            >
+              <span className="text-base font-black tracking-tight uppercase text-white drop-shadow-xs">
+                {isSidebarCollapsed ? "AJ" : <>AJITECH</>}
+              </span>
+
+              {/* Tombol Silang Kotak Putih Transparan Khusus Mobile */}
+              <button
+                type="button"
+                onClick={() => setIsMobileOpen(false)}
+                aria-label="Tutup sidebar"
+                className="md:hidden w-8 h-8 rounded-sm border border-white/30 bg-white/15 text-white flex items-center justify-center transition-all active:scale-95 hover:bg-white hover:text-orange-600"
+              >
+                <X size={16} className="stroke-[2.5]" />
+              </button>
+            </div>
+
+            {/* 2. PROFILE AREA */}
+            {!isSidebarCollapsed ? (
+              <div className="relative z-10 w-full pb-5 text-center">
+                {/* Avatar Bulat */}
+                <div className="pt-2">
+                  <div className="w-20 h-20 mx-auto rounded-full overflow-hidden shadow-md ring-2 ring-white/40">
+                    <Image
+                      src="/assets/aji.jpg"
+                      alt="M. Ignazi"
+                      width={80}
+                      height={80}
+                      className="w-full h-full object-cover"
+                      unoptimized
+                    />
+                  </div>
+                </div>
+
+                {/* Nama & Username */}
+                <div className="mt-2">
+                  <h3
+                    className={`text-sm font-black uppercase tracking-tight ${
+                      isDarkMode ? "text-white" : "text-slate-900"
+                    }`}
+                  >
+                    M. Ignazi
+                  </h3>
+                  <p className="text-[10px] font-bold text-orange-500 tracking-wide mt-0.5">
+                    @mhmmdignazi
+                  </p>
+                </div>
+              </div>
+            ) : (
+              /* Mini Avatar area saat Collapsed */
+              <div
+                className={`relative z-10 w-full py-4 flex justify-center border-b border-dashed ${niceAdminBorder}`}
+              >
+                <div className="w-9 h-9 rounded-full overflow-hidden relative">
+                  <Image
+                    src="/assets/aji.jpg"
+                    alt="Aji"
+                    width={36}
+                    height={36}
                     className="w-full h-full object-cover"
                     unoptimized
                   />
                 </div>
               </div>
+            )}
+          </div>
 
-              {/* Nama & Username */}
-              <div className="relative z-10 mt-2">
-                <h3 className={`text-sm font-black uppercase tracking-tight ${isDarkMode ? "text-white" : "text-slate-900"}`}>
-                  M. Ignazi
-                </h3>
-                <p className="text-[10px] font-bold text-orange-500 tracking-wide mt-0.5">@mhmmdignazi</p>
-              </div>
-            </div>
-          ) : (
-            /* Mini Avatar area saat Collapsed - Garis putus-putus soft */
-            <div className={`w-full py-4 flex justify-center border-b border-dashed ${niceAdminBorder}`}>
-              <div className="w-9 h-9 rounded-full overflow-hidden relative">
-                <Image 
-                  src="/assets/aji.jpg" 
-                  alt="Aji" 
-                  width={36} 
-                  height={36} 
-                  className="w-full h-full object-cover"
-                  unoptimized
-                />
-              </div>
-            </div>
-          )}
-
-          {/* GARIS PEMISAH SETELAH PROFILE AREA */}
-          <div className={`border-b w-full mb-4 ${niceAdminBorder}`} />
-
-          {/* 3. MENU NAVIGASI DENGAN GARIS OREN GELAP DI POJOK KIRI (HOVER & STAY) */}
-          <div className="px-3 space-y-2">
+          {/* 3. MENU NAVIGASI */}
+          <div className={`px-3 space-y-1.5 ${isSidebarCollapsed ? "mt-4" : ""}`}>
             {menuItems.map((item) => {
               const isActive = activeTab === item.tab;
               return (
@@ -115,26 +446,22 @@ export default function Sidebar({
                     setIsMobileOpen(false);
                   }}
                   title={item.label}
-                  className={`w-full flex items-center transition-all duration-200 border-l-4 ${
-                    isSidebarCollapsed 
-                      ? "justify-center p-3" 
-                      : "gap-4 px-4 py-3 text-sm font-bold tracking-wide"
+                  className={`group w-full flex items-center transition-all duration-200 rounded-sm ${
+                    isSidebarCollapsed
+                      ? "justify-center p-3"
+                      : "gap-2.5 px-3.5 py-2.5 font-bold tracking-wide"
                   } ${
-                    isActive 
-                      ? "bg-orange-500/10 text-orange-500 font-extrabold border-orange-600 rounded-r-[12px]"
+                    isActive
+                      ? "bg-orange-500/10 text-orange-500 font-extrabold"
                       : isDarkMode
-                        ? "text-slate-400 border-transparent hover:text-white hover:bg-white/5 hover:border-orange-600 hover:rounded-r-[12px]"
-                        : "text-slate-600 border-transparent hover:text-orange-600 hover:bg-orange-500/5 hover:border-orange-600 hover:rounded-r-[12px]"
+                      ? "text-slate-400 hover:text-orange-400 hover:bg-orange-500/10"
+                      : "text-slate-600 hover:text-orange-600 hover:bg-orange-500/5"
                   }`}
                 >
-                  <div className={isActive ? "text-orange-500" : "text-inherit"}>
-                    {item.icon}
-                  </div>
-                  
+                  <div className="shrink-0">{item.renderIcon(isActive)}</div>
+
                   {!isSidebarCollapsed && (
-                    <span className="text-xs truncate">
-                      {item.label}
-                    </span>
+                    <span className="text-sm truncate">{item.label}</span>
                   )}
                 </button>
               );
@@ -142,21 +469,20 @@ export default function Sidebar({
           </div>
         </div>
 
-        {/* ==================== 4. FOOTER AREA DENGAN GARIS PEMISAH NICEADMIN ==================== */}
+        {/* ==================== 4. FOOTER AREA ==================== */}
         <div className="w-full">
-          {/* Garis pembatas sebelum masuk kotak email */}
-          <div className={`border-t w-full mb-3 ${niceAdminBorder}`} />
-          
           <div className="p-3">
             {!isSidebarCollapsed ? (
-              /* Kotak luar akun email dengan border soft sesuai image_07ea09.png */
-              <div className={`p-3 rounded-xl border flex items-center gap-3 transition-colors ${niceAdminBorder} ${
-                isDarkMode 
-                  ? "bg-slate-900" 
-                  : "bg-slate-50/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]"
-              }`}>
-                {/* Kotak Logo Gmail */}
-                <div className={`w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0 shadow-xs border p-1.5 ${niceAdminBorder}`}>
+              <div
+                className={`p-3 rounded-xl border flex items-center gap-3 transition-colors ${niceAdminBorder} ${
+                  isDarkMode
+                    ? "bg-slate-900"
+                    : "bg-slate-50/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]"
+                }`}
+              >
+                <div
+                  className={`w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0 shadow-xs border p-1.5 ${niceAdminBorder}`}
+                >
                   <Image
                     src="/assets/gmail.svg"
                     alt="Gmail"
@@ -167,29 +493,35 @@ export default function Sidebar({
                   />
                 </div>
                 <div className="overflow-hidden">
-                  <p className={`text-[10px] font-black truncate ${isDarkMode ? "text-slate-400" : "text-slate-700"}`}>
+                  <p
+                    className={`text-[10px] font-black truncate ${
+                      isDarkMode ? "text-slate-400" : "text-slate-700"
+                    }`}
+                  >
                     mhmmdignazi@gmail.com
                   </p>
-                  <h5 className={`text-[10px] font-black opacity-60 uppercase tracking-wider ${isDarkMode ? "text-white" : "text-slate-500"}`}>
+                  <h5
+                    className={`text-[10px] font-black opacity-60 uppercase tracking-wider ${
+                      isDarkMode ? "text-white" : "text-slate-500"
+                    }`}
+                  >
                     Gmail Account
                   </h5>
                 </div>
               </div>
             ) : (
-              /* Mini Mail Icon saat Collapsed */
               <div className="w-full flex justify-center p-2 text-orange-500">
                 <Mail size={18} />
               </div>
             )}
           </div>
         </div>
-
       </aside>
 
       {/* OVERLAY GLASS MOBILE */}
       {isMobileOpen && (
-        <div 
-          onClick={() => setIsMobileOpen(false)} 
+        <div
+          onClick={() => setIsMobileOpen(false)}
           className="fixed inset-0 bg-black/30 backdrop-blur-xs z-40 md:hidden"
         />
       )}
