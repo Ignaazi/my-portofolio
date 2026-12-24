@@ -157,12 +157,14 @@ export default function Sidebar({
               }`}>
                 {/* Kotak Logo Gmail */}
                 <div className={`w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0 shadow-xs border p-1.5 ${niceAdminBorder}`}>
-                  <svg className="w-full h-full" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M20 4H16.6667V8.66667L12 12L7.33333 8.66667V4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H6.66667V10.6667L12 14.6667L17.3333 10.6667V20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4Z" fill="#EA4335"/>
-                    <path d="M22 6V8.66667L17.3333 12.1667V20H20C21.1 20 22 19.1 22 18V6Z" fill="#4285F4"/>
-                    <path d="M2 6V18C2 19.1 2.9 20 4 20H6.66667V12.1667L2 8.66667V6Z" fill="#34A853"/>
-                    <path d="M20 4H4C2.9 4 2 4.9 2 6V6.5L12 14L22 6.5V6C22 4.9 21.1 4 20 4Z" fill="#FBBC05"/>
-                  </svg>
+                  <Image
+                    src="/assets/gmail.svg"
+                    alt="Gmail"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 object-contain"
+                    unoptimized
+                  />
                 </div>
                 <div className="overflow-hidden">
                   <p className={`text-[10px] font-black truncate ${isDarkMode ? "text-slate-400" : "text-slate-700"}`}>

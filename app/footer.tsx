@@ -18,7 +18,7 @@ export default function Footer({ isDarkMode }: FooterProps) {
     >
       <div className="max-w-7xl mx-auto px-4">
         <p className="text-xs sm:text-sm font-medium tracking-wide">
-          © 2026 Copyright By <span className="font-black uppercase">M. Ignazi</span>
+          © 2026 Copyright By <span className="font-black uppercase">Ajitech</span>
         </p>
       </div>
     </footer>

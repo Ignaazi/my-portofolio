@@ -1,6 +1,5 @@
 "use client";
 
-import { Heart } from "lucide-react";
 
 interface HireMePageProps {
   isDarkMode: boolean;
@@ -33,7 +32,7 @@ export default function HireMePage({ isDarkMode }: HireMePageProps) {
           <p className={`text-xs md:text-sm font-medium leading-relaxed ${
             isDarkMode ? "text-slate-300" : "text-slate-500"
           }`}>
-            I am an expert in Front End Development and Fullstack Web Developer, let's work together so that your project has good quality and good results.
+            Passionate about solving complex problems through smart engineering. Let’s work together and bring your next big project to life
           </p>
 
           {/* Statistik Project */}
@@ -50,7 +49,7 @@ export default function HireMePage({ isDarkMode }: HireMePageProps) {
           <div className="flex flex-wrap items-center gap-4 pt-2">
             {/* Tombol Hire Me dengan Bayangan Tebal */}
             <a
-              href="mailto:emailkamu@gmail.com"
+              href="mailto:mhmmdignazi@gmail.com"
               className={`inline-flex items-center gap-2 font-extrabold text-xs px-6 py-3 rounded-xl border border-slate-800 transition-all duration-200 active:scale-95 ${
                 isDarkMode 
                   ? "bg-white text-slate-900 shadow-[0px_4px_0px_#475569]" 
@@ -59,17 +58,6 @@ export default function HireMePage({ isDarkMode }: HireMePageProps) {
             >
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
               Hire Me!
-            </a>
-
-            {/* Tombol Trakteer Merah */}
-            <a
-              href="https://trakteer.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#ca2229] hover:bg-[#b01c22] active:scale-95 text-white font-extrabold text-xs px-6 py-3 rounded-2xl shadow-sm transition-all duration-200"
-            >
-              <Heart size={14} fill="currentColor" />
-              Trakteer
             </a>
           </div>
         </div>

@@ -99,19 +99,16 @@ export default function Navbar({
 
   // Dummy data untuk popup
   const notifications = [
-    { id: 1, text: "Alex Thompson completed purchase workflow." },
-    { id: 2, text: "System deployment v3.2.1 passed checks." },
-    { id: 3, text: "Storage usage crossed 80% on media bucket." }
+    { id: 1, text: "Ajitech website portofolio V1.0.0" },
   ];
 
   const messages = [
-    { id: 1, from: "Sarah Wilson", text: "Submitted dashboard UX revisions." },
-    { id: 2, from: "Admin Team", text: "Billing retry required for invoice #INV-8043." }
+    { id: 1, from: "Muhammad Ignazi", text: "Happy All, Have a nice day !!!" },
   ];
 
   const searchPlaceholders: Record<string, string> = {
-    ID: "Cari proyek, riwayat, pengguna...",
-    EN: "Search projects, history, users...",
+    ID: "Pencaharian...",
+    EN: "Search...",
     JP: "プロジェクト、履歴、ユーザーを検索..."
   };
 
