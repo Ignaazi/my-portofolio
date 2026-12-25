@@ -11,6 +11,26 @@ import Footer from "./footer";
 import Navbar from "./navbar";
 import Sidebar from "./sidebar";
 
+// Ikon SVG Bawaan untuk Tombol Kembali ke Home
+function HomeButtonIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="w-4 h-4 shrink-0"
+    >
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5 9.5V19a1 1 0 0 0 1 1h4v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5h4a1 1 0 0 0 1-1V9.5" />
+    </svg>
+  );
+}
+
 export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [activeTab, setActiveTab] = useState("Home");
@@ -34,9 +54,6 @@ export default function Home() {
     setSelectedProject(project);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-
-  // Mengunci warna border soft premium NiceAdmin
-  const niceAdminBorder = isDarkMode ? "border-white/10" : "border-[#e0e9f7]";
 
   return (
     <div
@@ -94,24 +111,47 @@ export default function Home() {
                 onSelectProject={handleSelectProject}
               />
             ) : (
-              <div
-                className={`p-8 rounded-2xl border-2 border-dashed text-center min-h-[400px] flex flex-col justify-center items-center transition-colors duration-300 flex-1 ${
-                  isDarkMode ? "bg-[#111c30]/40" : "bg-white"
-                } ${niceAdminBorder}`}
-              >
-                <span className="text-xs font-mono uppercase tracking-widest text-orange-500 font-bold">
-                  Workspace Canvas
-                </span>
+              /* Menyatu langsung dengan background tanpa kotak/grid/border */
+              <div className="w-full min-h-[420px] flex-1 flex flex-col justify-center items-center text-center gap-3 px-2 sm:px-4 py-8 md:py-10">
+                {/* Gambar Ilustrasi Under Development - Besar & Responsif */}
+                <img
+                  src="/assets/under-development.png"
+                  alt="Sorry, Under Development - AJITECH"
+                  className={`w-[92%] max-w-[360px] sm:max-w-[460px] md:max-w-[540px] lg:max-w-[620px] h-auto object-contain select-none ${
+                    isDarkMode ? "rounded-2xl" : "mix-blend-multiply"
+                  }`}
+                />
+
+                {/* Judul Utama */}
                 <h2
-                  className={`text-lg font-bold mt-2 ${
-                    isDarkMode ? "text-white" : "text-slate-800"
+                  className={`text-2xl md:text-3xl font-extrabold tracking-tight ${
+                    isDarkMode ? "text-white" : "text-[#012970]"
                   }`}
                 >
-                  Ready to Import `{activeTab}` Module
+                  Sorry, Under Development
                 </h2>
-                <p className="text-xs opacity-50 max-w-sm mt-1">
-                  Komponen untuk halaman {activeTab} siap diintegrasikan di sini.
+
+                {/* Keterangan */}
+                <p
+                  className={`text-sm md:text-base max-w-md leading-relaxed ${
+                    isDarkMode ? "text-slate-400" : "text-slate-600"
+                  }`}
+                >
+                  Mohon maaf, halaman{" "}
+                  <span className="font-bold text-orange-500">{activeTab}</span>{" "}
+                  di <span className="font-bold">AJITECH</span> masih dalam tahap
+                  pengembangan dan akan segera hadir.
                 </p>
+
+                {/* Tombol Kembali ke Home */}
+                <button
+                  type="button"
+                  onClick={() => handleSetActiveTab("Home")}
+                  className="mt-2 inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm px-5 py-2.5 rounded-lg shadow-sm transition-all duration-200 active:scale-95 cursor-pointer"
+                >
+                  <HomeButtonIcon />
+                  Kembali ke Home
+                </button>
               </div>
             )}
           </div>
