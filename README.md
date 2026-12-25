@@ -14,7 +14,8 @@ A modern, responsive personal portfolio website built with **Next.js** and **Tai
 ## Preview
 
 <p align="center">
-  <img width="1440" height="812" alt="Portfolio Preview 1" src="https://github.com/user-attachments/assets/7d1b75f1-bd7e-4004-bf4b-e0cab57e73c8" />
+  <img width="1440" height="812" alt="Portofolio Preview 1" src="https://github.com/user-attachments/assets/c158deed-07f4-40c3-84ca-d2fbd1cffe44" />
+
 </p>
 <p align="center">
   <img width="1440" height="812" alt="Portfolio Preview 2" src="https://github.com/user-attachments/assets/6f6cd534-217e-4fee-aa60-ea6868cd3d51" />
