@@ -1,7 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import HireMePage from "./hire-me";
-import BestProjectPage from "./page.project"; // Import komponen Best Project baru
+import BestProjectPage from "./page.project";
+import type { ProjectItem } from "./project/project.data";
+import { ProjectDetailView } from "./project/project.detail-view";
 import SkillsPage from "./skills";
 
 interface HomePageProps {
@@ -40,11 +43,24 @@ function FolderDownloadIcon() {
 }
 
 export default function HomePage({ isDarkMode }: HomePageProps) {
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
   const niceAdminBorder = isDarkMode ? "border-white/10" : "border-[#e0e9f7]";
 
   const niceAdminShadow = isDarkMode
     ? "shadow-[0px_20px_40px_rgba(0,0,0,0.45)]"
     : "shadow-[0px_22px_30px_rgba(1,41,112,0.08)]";
+
+  // Jika user klik "Detail", ganti seluruh isi Home dengan halaman detail project
+  if (selectedProject) {
+    return (
+      <ProjectDetailView
+        project={selectedProject}
+        isDarkMode={isDarkMode}
+        onBack={() => setSelectedProject(null)}
+      />
+    );
+  }
 
   return (
     <div className="w-full flex flex-col gap-10">
@@ -138,7 +154,13 @@ export default function HomePage({ isDarkMode }: HomePageProps) {
       <HireMePage isDarkMode={isDarkMode} />
 
       {/* ==================== 4. BEST PROJECT SECTION ==================== */}
-      <BestProjectPage isDarkMode={isDarkMode} />
+      <BestProjectPage
+        isDarkMode={isDarkMode}
+        onSelectProject={(project) => {
+          setSelectedProject(project);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
+      />
     </div>
   );
 }

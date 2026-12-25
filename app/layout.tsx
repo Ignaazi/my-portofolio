@@ -1,19 +1,11 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
 import Script from "next/script"; // <--- Wajib diimport untuk memasukkan script otomatis
 import { LanguageProvider } from "./LanguageContext"; // Panggilan sejajar karena satu folder di /app
 import "./globals.css";
 
-// Load Font Nunito untuk tipografi dasar web kamu
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700", "900"],
-  variable: "--font-nunito",
-});
-
 export const metadata: Metadata = {
-  title: "AJITECH ® | Portfolio",
-  description: "Muhammad Ignazi - Fullstack Web Developer Portfolio",
+  title: "AJITECH",
+  description: "Software solutions",
 };
 
 export default function RootLayout({
@@ -30,7 +22,7 @@ export default function RootLayout({
         Di sini kita set 'bg-[#f6f9ff] dark:bg-[#0b1425]' agar kalau user scroll mentok, 
         warna yang bocor adalah warna tema portofoliomu sendiri, bukan garis hitam default browser.
       */}
-      <body className={`${nunito.className} min-h-screen flex flex-col bg-[#f6f9ff] dark:bg-[#0b1425] transition-colors duration-300`}>
+      <body className="font-sans min-h-screen flex flex-col bg-[#f6f9ff] dark:bg-[#0b1425] transition-colors duration-300">
         {/* Bungkus children dengan LanguageProvider agar state bahasa aktif di semua halaman */}
         <LanguageProvider>
           {children}
