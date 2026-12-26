@@ -97,6 +97,17 @@ export interface ProjectItem {
       year: "26-12-2026",
       techIcons: [TECH.nextjs, TECH.ts, TECH.bootstrap,TECH.js, TECH.vercel],
     },
+    {
+      id: "project-development",
+      title: "Project Development",
+      description:
+        "Sistem manajemen dan monitoring pengembangan proyek berbasis website yang berjalan pada lingkungan localhost / jaringan lokal untuk membantu pengelolaan progres dan operasional secara lebih terstruktur.",
+      image: "/assets/project7.png",
+      // Tidak ada previewLink -> berjalan di localhost
+      isBest: true,
+      year: "26-12-2026",
+      techIcons: [TECH.laravel, TECH.bootstrap, TECH.tailwind, TECH.php, TECH.mysql],
+    },
   ];
   
   // 2. Otomatis ambil yang isBest: true untuk ditampilkan di Home
