@@ -1,5 +1,7 @@
 "use client";
 
+import { useRef, useState } from "react";
+
 interface SkillsPageProps {
   isDarkMode: boolean;
 }
@@ -9,7 +11,7 @@ function AwardTrophyIcon() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      className="icon w-10 h-10 shrink-0"
+      className="icon w-9 h-9 md:w-10 md:h-10 shrink-0"
       style={{
         verticalAlign: "middle",
         fill: "currentcolor",
@@ -101,106 +103,302 @@ function AwardTrophyIcon() {
   );
 }
 
+interface SkillItem {
+  name: string;
+  icon: string;
+  customIcon?: React.ReactNode;
+}
+
+// Ikon Midtrans Custom SVG (bersih & tajam tanpa gambar buram)
+function MidtransIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 32 32"
+      className="w-4 h-4 md:w-5 md:h-5"
+      aria-hidden="true"
+    >
+      <rect x="6" y="11" width="4" height="10" rx="2" fill="#8CCAEF" />
+      <rect x="14" y="6" width="4" height="20" rx="2" fill="#1E88C7" />
+      <rect x="22" y="11" width="4" height="10" rx="2" fill="#46A6E0" />
+    </svg>
+  );
+}
+
+// Kartu Skill Tunggal (ukuran diperkecil & responsif mobile)
+function SkillBadge({
+  skill,
+  isDarkMode,
+}: {
+  skill: SkillItem;
+  isDarkMode: boolean;
+}) {
+  return (
+    <div
+      className={`flex items-center gap-2 md:gap-2.5 pl-1 pr-2.5 md:pl-1.5 md:pr-3.5 py-1 md:py-1.5 rounded-xl border font-semibold text-xs md:text-sm transition-colors duration-300 ${
+        isDarkMode
+          ? "bg-[#111c30] text-slate-200 border-white/10 shadow-[0px_8px_20px_rgba(0,0,0,0.3)]"
+          : "bg-white text-slate-800 border-[#e5e7eb] shadow-[0px_10px_20px_rgba(22,28,45,0.04)]"
+      }`}
+    >
+      {/* Kotak pembungkus logo */}
+      <div
+        className={`w-7 h-7 md:w-8 md:h-8 flex items-center justify-center rounded-lg shrink-0 overflow-hidden pointer-events-none ${
+          isDarkMode ? "bg-white/10" : "bg-slate-100"
+        }`}
+      >
+        {skill.customIcon ? (
+          skill.customIcon
+        ) : (
+          <img
+            src={skill.icon}
+            alt={skill.name}
+            className="w-4 h-4 md:w-5 md:h-5 object-contain"
+            loading="lazy"
+            draggable={false}
+          />
+        )}
+      </div>
+      <span className="tracking-wide whitespace-nowrap">{skill.name}</span>
+    </div>
+  );
+}
+
+// Komponen Baris Marquee Seamless Loop (2 salinan = 50% tepat, 0 patahan) + Drag Manual
+function DraggableMarqueeRow({
+  items,
+  direction,
+  isDarkMode,
+  rowKey,
+}: {
+  items: SkillItem[];
+  direction: "left" | "right";
+  isDarkMode: boolean;
+  rowKey: string;
+}) {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const dragState = useRef({
+    startX: 0,
+    baseOffset: 0,
+    currentOffset: 0,
+  });
+
+  const duration = 42; // durasi 1 putaran penuh (detik)
+
+  const getCurrentTranslateX = (el: HTMLElement) => {
+    const style = window.getComputedStyle(el);
+    const matrix = new DOMMatrixReadOnly(style.transform);
+    return matrix.m41;
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const el = trackRef.current;
+    if (!el) return;
+
+    const currentX = getCurrentTranslateX(el);
+    dragState.current = {
+      startX: e.clientX,
+      baseOffset: currentX,
+      currentOffset: currentX,
+    };
+
+    el.style.animation = "none";
+    el.style.transform = `translateX(${currentX}px)`;
+    el.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || !trackRef.current) return;
+
+    const el = trackRef.current;
+    const deltaX = e.clientX - dragState.current.startX;
+    let nextX = dragState.current.baseOffset + deltaX;
+
+    // Wrapping tepat 1/2 lebar total (1 salinan penuh) supaya seamless
+    const halfWidth = el.scrollWidth / 2;
+    if (nextX <= -halfWidth) {
+      nextX += halfWidth;
+      dragState.current.baseOffset += halfWidth;
+    } else if (nextX > 0) {
+      nextX -= halfWidth;
+      dragState.current.baseOffset -= halfWidth;
+    }
+
+    dragState.current.currentOffset = nextX;
+    el.style.transform = `translateX(${nextX}px)`;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || !trackRef.current) return;
+
+    const el = trackRef.current;
+    el.releasePointerCapture(e.pointerId);
+    setIsDragging(false);
+
+    const halfWidth = el.scrollWidth / 2;
+    const x = dragState.current.currentOffset;
+
+    let progress = 0;
+    if (direction === "left") {
+      progress = Math.min(Math.max(-x / halfWidth, 0), 1);
+    } else {
+      progress = Math.min(Math.max(1 + x / halfWidth, 0), 1);
+    }
+
+    el.style.transform = "";
+    el.style.animation = `${
+      direction === "left" ? "jalanKeKiri" : "jalanKeKanan"
+    } ${duration}s linear infinite`;
+    el.style.animationDelay = `-${progress * duration}s`;
+  };
+
+  return (
+    <div
+      className={`overflow-hidden touch-pan-y ${
+        isDragging ? "cursor-grabbing" : "cursor-grab"
+      }`}
+    >
+      <div
+        ref={trackRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+        className={`flex w-max will-change-transform ${
+          direction === "left"
+            ? "animate-marquee-ke-kiri"
+            : "animate-marquee-ke-kanan"
+        }`}
+      >
+        {/* Salinan 1 (pakai pr-3 md:pr-4 agar jarak ke salinan 2 persis sama dengan gap) */}
+        <div className="flex shrink-0 gap-3 md:gap-4 pr-3 md:pr-4">
+          {items.map((skill, index) => (
+            <SkillBadge
+              key={`${rowKey}-a-${index}`}
+              skill={skill}
+              isDarkMode={isDarkMode}
+            />
+          ))}
+        </div>
+
+        {/* Salinan 2 (identik 100% dengan salinan 1 untuk looping tanpa patahan) */}
+        <div className="flex shrink-0 gap-3 md:gap-4 pr-3 md:pr-4" aria-hidden="true">
+          {items.map((skill, index) => (
+            <SkillBadge
+              key={`${rowKey}-b-${index}`}
+              skill={skill}
+              isDarkMode={isDarkMode}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function SkillsPage({ isDarkMode }: SkillsPageProps) {
-  // Data list skill disesuaikan dengan gambar image_fd62d5.png
-  const skillItemsRow1 = [
+  // Baris 1: Web Frontend, Mobile, Java & Hardware/IoT
+  const skillItemsRow1: SkillItem[] = [
     { name: "typescript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
     { name: "nextJs", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
     { name: "viteJs", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg" },
     { name: "react", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
     { name: "tailwind", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" },
-  ];
-
-  const skillItemsRow2 = [
-    { name: "nodeJs", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-    { name: "javascript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-    { name: "bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
+    { name: "python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
+    { name: "java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
+    { name: "flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
+    { name: "dart", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
+    { name: "esp32", icon: "https://cdn.simpleicons.org/espressif/E7352C" },
+    { name: "arduino", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/arduino/arduino-original.svg" },
+    { name: "raspberry pi", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/raspberrypi/raspberrypi-original.svg" },
     { name: "html", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-    // Ditambah sedikit biar baris bawah seimbang panjangnya
     { name: "css", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
+    { name: "bootstrap", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" },
+    { name: "javascript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
   ];
 
-  // Duplikasi array agar looping jalannya mulus tanpa putus
-  const doubleRow1 = [...skillItemsRow1, ...skillItemsRow1, ...skillItemsRow1];
-  const doubleRow2 = [...skillItemsRow2, ...skillItemsRow2, ...skillItemsRow2];
+  // Baris 2: Backend, Laravel, Database, DevOps, Payment & Tools
+  const skillItemsRow2: SkillItem[] = [
+    { name: "laravel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg" },
+    { name: "nodeJs", icon: "https://cdn.simpleicons.org/nodedotjs/339933" },
+    { name: "npm", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/npm/npm-original-wordmark.svg" },
+    { name: "mysql", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
+    { name: "postgresql", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
+    { name: "redis", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" },
+    { name: "supabase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
+    { name: "firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
+    { name: "midtrans", icon: "", customIcon: <MidtransIcon /> },
+    { name: "docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
+    { name: "nginx", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nginx/nginx-original.svg" },
+    { name: "vercel", icon: "https://cdn.simpleicons.org/vercel/000000" },
+    { name: "git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
+    { name: "github", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
+    { name: "ubuntu", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ubuntu/ubuntu-plain.svg" },
+    { name: "vscode", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
+    { name: "laragon", icon: "https://cdn.simpleicons.org/laragon/0E83CD" },
+    { name: "cpanel", icon: "https://cdn.simpleicons.org/cpanel/FF6C2C" },
+  ];
 
   return (
-    <div className="w-full flex flex-col gap-6 overflow-hidden">
+    <div className="w-full flex flex-col gap-4 md:gap-6 overflow-hidden">
       {/* Header Judul */}
       <div className="space-y-1">
-        <h2 className={`text-xl font-extrabold tracking-tight flex items-center gap-2 ${
-          isDarkMode ? "text-white" : "text-[#012970]"
-        }`}>
+        <h2
+          className={`text-lg md:text-xl font-extrabold tracking-tight flex items-center gap-2 ${
+            isDarkMode ? "text-white" : "text-[#012970]"
+          }`}
+        >
           <AwardTrophyIcon /> Skills
         </h2>
       </div>
 
       {/* Container Slider Utama (Membungkus 2 Baris) */}
-      <div className="relative w-full overflow-hidden py-2 select-none mask-gradient-marquee flex flex-col gap-4">
-        
-        {/* ================= BARIS 1: JALAN KE KIRI ================= */}
-        <div className="flex w-max gap-4 animate-marquee-ke-kiri">
-          {doubleRow1.map((skill, index) => (
-            <div
-              key={`row1-${index}`}
-              className={`flex items-center gap-3 px-4 py-2 rounded-xl border font-semibold text-sm transition-colors duration-300 ${
-                isDarkMode
-                  ? "bg-[#111c30] text-slate-200 border-white/5 shadow-[0px_8px_20px_rgba(0,0,0,0.3)]"
-                  : "bg-white text-slate-800 border-[#e5e7eb] shadow-[0px_10px_20px_rgba(22,28,45,0.04)]"
-              }`}
-            >
-              <div className={`w-7 h-7 flex items-center justify-center rounded-md shrink-0 overflow-hidden ${
-                isDarkMode ? "bg-white/5" : "bg-slate-50"
-              }`}>
-                <img src={skill.icon} alt={skill.name} className="w-5 h-5 object-contain" loading="lazy" />
-              </div>
-              <span className="tracking-wide">{skill.name}</span>
-            </div>
-          ))}
-        </div>
+      <div className="relative w-full overflow-hidden py-2 select-none mask-gradient-marquee flex flex-col gap-3 md:gap-4">
+        {/* BARIS 1: JALAN KE KIRI */}
+        <DraggableMarqueeRow
+          items={skillItemsRow1}
+          direction="left"
+          isDarkMode={isDarkMode}
+          rowKey="row1"
+        />
 
-        {/* ================= BARIS 2: JALAN KE KANAN ================= */}
-        <div className="flex w-max gap-4 animate-marquee-ke-kanan">
-          {doubleRow2.map((skill, index) => (
-            <div
-              key={`row2-${index}`}
-              className={`flex items-center gap-3 px-4 py-2 rounded-xl border font-semibold text-sm transition-colors duration-300 ${
-                isDarkMode
-                  ? "bg-[#111c30] text-slate-200 border-white/5 shadow-[0px_8px_20px_rgba(0,0,0,0.3)]"
-                  : "bg-white text-slate-800 border-[#e5e7eb] shadow-[0px_10px_20px_rgba(22,28,45,0.04)]"
-              }`}
-            >
-              <div className={`w-7 h-7 flex items-center justify-center rounded-md shrink-0 overflow-hidden ${
-                isDarkMode ? "bg-white/5" : "bg-slate-50"
-              }`}>
-                <img src={skill.icon} alt={skill.name} className="w-5 h-5 object-contain" loading="lazy" />
-              </div>
-              <span className="tracking-wide">{skill.name}</span>
-            </div>
-          ))}
-        </div>
-
+        {/* BARIS 2: JALAN KE KANAN */}
+        <DraggableMarqueeRow
+          items={skillItemsRow2}
+          direction="right"
+          isDarkMode={isDarkMode}
+          rowKey="row2"
+        />
       </div>
 
       {/* Injection CSS Custom untuk Arah Pergerakan Masing-Masing Baris */}
       <style>{`
         .mask-gradient-marquee {
-          mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
-          -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+          mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+          -webkit-mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
         }
-        
+
+        @media (min-width: 768px) {
+          .mask-gradient-marquee {
+            mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, white 15%, white 85%, transparent);
+          }
+        }
+
         /* Baris Atas ke Kiri */
         .animate-marquee-ke-kiri {
           display: flex;
           width: max-content;
-          animation: jalanKeKiri 28s linear infinite;
+          animation: jalanKeKiri 42s linear infinite;
         }
 
         /* Baris Bawah ke Kanan */
         .animate-marquee-ke-kanan {
           display: flex;
           width: max-content;
-          animation: jalanKeKanan 28s linear infinite;
+          animation: jalanKeKanan 42s linear infinite;
         }
 
         /* Efek Pause Saat Hover */
@@ -209,13 +407,13 @@ export default function SkillsPage({ isDarkMode }: SkillsPageProps) {
           animation-play-state: paused;
         }
 
-        /* Keyframes Gerak Kiri */
+        /* Keyframes Gerak Kiri (tepat 1 salinan penuh = 50%) */
         @keyframes jalanKeKiri {
           0% { transform: translateX(0%); }
           100% { transform: translateX(-50%); }
         }
 
-        /* Keyframes Gerak Kanan */
+        /* Keyframes Gerak Kanan (tepat 1 salinan penuh = 50%) */
         @keyframes jalanKeKanan {
           0% { transform: translateX(-50%); }
           100% { transform: translateX(0%); }
