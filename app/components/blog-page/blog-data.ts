@@ -14,7 +14,7 @@ export interface BlogItem {
   export const ALL_BLOGS: BlogItem[] = [
     {
       id: "membangun-system-inventory-nozzle",
-      author: "M. Ignazi",
+      author: "Ajitech",
       authorAvatar: "/assets/aji.jpg",
       title: "Membangun Sistem Inventory Nozzle untuk Operasional Produksi",
       excerpt:
@@ -34,7 +34,7 @@ export interface BlogItem {
     },
     {
       id: "dokumentasi-kkn-panyindangan",
-      author: "M. Ignazi",
+      author: "Ajitech",
       authorAvatar: "/assets/aji.jpg",
       title: "Pembuatan Website Dokumentasi & Program Kerja KKN Desa Panyindangan",
       excerpt:
