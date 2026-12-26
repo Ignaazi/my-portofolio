@@ -1,6 +1,6 @@
 "use client";
 
-import { Mail, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import { useId } from "react";
 
@@ -417,9 +417,7 @@ export default function Sidebar({
               </div>
             ) : (
               /* Mini Avatar area saat Collapsed */
-              <div
-                className={`relative z-10 w-full py-4 flex justify-center border-b border-dashed ${niceAdminBorder}`}
-              >
+              <div className="relative z-10 w-full py-4 flex justify-center">
                 <div className="w-9 h-9 rounded-full overflow-hidden relative">
                   <Image
                     src="/assets/aji.jpg"
@@ -510,8 +508,19 @@ export default function Sidebar({
                 </div>
               </div>
             ) : (
-              <div className="w-full flex justify-center p-2 text-orange-500">
-                <Mail size={18} />
+              <div className="w-full flex justify-center py-2">
+                <div
+                  className={`w-9 h-9 rounded-lg bg-white flex items-center justify-center shrink-0 shadow-xs border p-1.5 ${niceAdminBorder}`}
+                >
+                  <Image
+                    src="/assets/gmail.svg"
+                    alt="Gmail"
+                    width={24}
+                    height={24}
+                    className="w-6 h-6 object-contain"
+                    unoptimized
+                  />
+                </div>
               </div>
             )}
           </div>
