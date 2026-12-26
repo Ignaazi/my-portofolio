@@ -29,6 +29,7 @@ export interface ProjectItem {
       "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
     ts: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
     js: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    vercel: "https://cdn.simpleicons.org/vercel/000000",
   };
   
   // 1. Sumber data utama: SEMUA project taruh di sini
@@ -83,7 +84,18 @@ export interface ProjectItem {
       previewLink: "https://kkn-panyindangan.vercel.app/",
       isBest: true,
       year: "10-07-2026",
-      techIcons: [TECH.nextjs, TECH.ts, TECH.bootstrap, TECH.js],
+      techIcons: [TECH.nextjs, TECH.ts, TECH.bootstrap, TECH.js, TECH.vercel],
+    },
+    {
+      id: "almahyraraturisol",
+      title: "Almahyra Ratu Risol",
+      description:
+        "Website profil dan katalog produk untuk usaha kuliner Almahyra Ratu Risol yang menampilkan informasi menu serta memudahkan pelanggan mengenal dan memesan produk.",
+      image: "/assets/project6.png",
+      previewLink: "https://almahyraraturisol.vercel.app/",
+      isBest: true,
+      year: "26-12-2026",
+      techIcons: [TECH.nextjs, TECH.ts, TECH.bootstrap,TECH.js, TECH.vercel],
     },
   ];
   
