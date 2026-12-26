@@ -35,24 +35,24 @@ export interface ProjectItem {
   export const ALL_PROJECTS: ProjectItem[] = [
     {
       id: "readymixnh",
-      title: "Readymixnh.com",
+      title: "readymixnh.com",
       description:
-        "Platform website landing page untuk jasa pengecoran beton dan penyewaan alat jasa pompa cor se jabodetabek by nahuldi.",
+        "Website company profile di bidang pengecoran jasa pengecoran penyedia alat dan bahan beton daerah jabodetabek by nahuldi.",
       image: "/assets/project1.png",
       previewLink: "https://readymixnh.com/",
       isBest: true,
-      year: "10-07-2026",
+      year: "10-01-2026",
       techIcons: [TECH.laravel, TECH.bootstrap, TECH.tailwind, TECH.php, TECH.mysql],
     },
     {
       id: "sparepart-management",
-      title: "System Sparepart Management",
+      title: "Spareparts management",
       description:
-        "Website local server system sparepart management perusahaan manufacture dalam menjaga proses penyimpanan dan memonitoring proses in/out sparepart.",
+        "System untuk management penggunaan sparepart mesin, dibangun berbasis website yang berjalan pada protocol local IP server.",
       image: "/assets/project2.png",
       // Tidak ada previewLink -> tombol Preview otomatis tidak muncul
       isBest: true,
-      year: "10-07-2026",
+      year: "03-02-2026",
       techIcons: [
         TECH.laravel,
         TECH.bootstrap,
@@ -65,9 +65,9 @@ export interface ProjectItem {
     },
     {
       id: "siix-inventory",
-      title: "PT.SIIX Inventory Sparepart",
+      title: "Inventory nozzle",
       description:
-        "System inventory sparepart control use concept ERP 3 Module Warehouse, Production, Costing and implement MRP, FIFO, Traceability data, Analyze data for monitoring and maintain sparepart machine.",
+        "System untuk management stock sparepart nozzle pada mesin mounter, dibangun berbasis website yang berjalan pada protocol local IP server, system ini terhubung dengan module production dan costing memudahkan dalam operational proses dalam transaction, dan mencegah terjadinya stock habis  .",
       image: "/assets/project3.png",
       // Tidak ada previewLink -> tombol Preview otomatis tidak muncul
       isBest: true,
@@ -76,7 +76,7 @@ export interface ProjectItem {
     },
     {
       id: "kkn-panyindangan",
-      title: "KKN DESA PANYINDANGAN",
+      title: "Website KKN",
       description:
         "Platform website informasi dan dokumentasi program kerja serta pelaksanaan kegiatan Kuliah Kerja Nyata (KKN) mahasiswa di Desa Panyindangan.",
       image: "/assets/project5.png",
