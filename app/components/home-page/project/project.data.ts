@@ -110,7 +110,7 @@ export const ALL_PROJECTS: ProjectItem[] = [
   },
   {
     id: "azzakirputri",
-    title: "Undangan Azzakir & Putri",
+    title: "Wedding Digital Invitation",
     description:
       "Website undangan pernikahan digital interaktif dengan fitur nama tamu dinamis, tampilan responsif, dan di-deploy menggunakan Vercel.",
     image: "/assets/project8.png",
