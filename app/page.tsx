@@ -4,6 +4,7 @@ import { useState } from "react";
 import AboutPage from "./components/about-page/about";
 import About2Page from "./components/about-page/about2";
 import BlogPage from "./components/blog-page/blog";
+import Contact from "./components/contact-page/contact";
 import HomePage from "./components/home-page/page";
 import AllProject from "./components/home-page/project/all_project";
 import type { ProjectItem } from "./components/home-page/project/project.data";
@@ -113,6 +114,11 @@ export default function Home() {
               />
             ) : activeTab === "Blog" ? (
               <BlogPage isDarkMode={isDarkMode} />
+            ) : activeTab === "Contact" ? (
+              <Contact
+                isDarkMode={isDarkMode}
+                onBack={() => handleSetActiveTab("Home")}
+              />
             ) : (
               /* Menyatu langsung dengan background tanpa kotak/grid/border */
               <div className="w-full min-h-[420px] flex-1 flex flex-col justify-center items-center text-center gap-3 px-2 sm:px-4 py-8 md:py-10">
